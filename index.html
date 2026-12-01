@@ -1,0 +1,2806 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Geekz — AI Business Consultancy &amp; DG Creative Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            obsidian: '#09090B',
+            charcoal: '#121216',
+            surface: '#18181D',
+            gold: {
+              300: '#F3DC9B',
+              400: '#E5C168',
+              500: '#D4AF37',
+              600: '#B59024',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #09090B;
+      color: #F4F4F5;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    .dg-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(212, 175, 55, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 175, 55, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .gold-glow-bg {
+      background:
+        radial-gradient(60% 50% at 50% 0%, rgba(212, 175, 55, 0.16) 0%, rgba(9, 9, 11, 0) 70%),
+        radial-gradient(40% 40% at 85% 30%, rgba(229, 193, 104, 0.08) 0%, rgba(9, 9, 11, 0) 70%);
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F8E8B0 0%, #D4AF37 52%, #B58E22 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-border-glow {
+      box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.45), 0 16px 40px -12px rgba(212, 175, 55, 0.18);
+    }
+    .glass-card {
+      background: rgba(24, 24, 29, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .hero-vignette {
+      background: linear-gradient(90deg, rgba(9,9,11,0.94) 0%, rgba(9,9,11,0.78) 48%, rgba(9,9,11,0.38) 100%),
+                  linear-gradient(180deg, rgba(9,9,11,0.65) 0%, rgba(9,9,11,0.15) 45%, rgba(9,9,11,0.98) 100%);
+    }
+    .tab-active {
+      background: linear-gradient(135deg, #E5C168 0%, #D4AF37 100%);
+      color: #09090B;
+      font-weight: 600;
+      box-shadow: 0 6px 20px -4px rgba(212, 175, 55, 0.45);
+    }
+    .tab-inactive {
+      background: rgba(255, 255, 255, 0.04);
+      color: #A1A1AA;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .tab-inactive:hover {
+      color: #FAFAFA;
+      border-color: rgba(212, 175, 55, 0.35);
+    }
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+    .animate-pulse-soft {
+      animation: pulseSoft 2.2s ease-in-out infinite;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-500/30 selection:text-gold-300">
+
+  <!-- UNIFIED STICKY HEADER -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-obsidian/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- Brand Wordmark -->
+      <button type="button" data-route="home" class="flex items-center gap-3 text-left group">
+        <div class="flex h-10 w-10 items-center justify-center rounded-full border border-gold-500/60 bg-gold-500/10 text-gold-400 font-bold text-sm tracking-tight group-hover:bg-gold-500/20 transition">
+          DG
+        </div>
+        <div class="leading-tight">
+          <div class="text-sm font-extrabold tracking-[0.14em] text-white">
+            DIGITAL <span class="text-gold-400">GEEKZ</span>
+          </div>
+          <div id="header-brand-sub" class="text-[10px] font-medium tracking-[0.18em] text-zinc-400 uppercase">
+            AI Consultancy &amp; Training
+          </div>
+        </div>
+      </button>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-6 text-xs font-semibold uppercase tracking-[0.14em] text-zinc-300">
+        <button type="button" data-route="home" data-scroll="home-hero" class="nav-route-btn hover:text-gold-400 transition">Home</button>
+        <button type="button" data-route="home" data-scroll="services" class="nav-route-btn hover:text-gold-400 transition">Services</button>
+        <button type="button" data-route="creative-studio" class="nav-route-btn inline-flex items-center gap-1.5 rounded-full border border-gold-500/40 bg-gold-500/10 px-3.5 py-1.5 text-gold-300 hover:bg-gold-500/20 transition">
+          <i data-lucide="clapperboard" class="h-3.5 w-3.5"></i>
+          <span>Creative Studio</span>
+          <span class="rounded-full bg-gold-500 px-1.5 py-0.5 text-[9px] font-bold text-obsidian">NEW</span>
+        </button>
+        <button type="button" data-route="about-founder" class="nav-route-btn hover:text-gold-400 transition">About The Founder</button>
+        <button type="button" data-route="home" data-scroll="contact" class="nav-route-btn hover:text-gold-400 transition">Contact</button>
+      </nav>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2.5">
+        <button type="button" id="nav-summary-btn" data-route="creative-studio" data-scroll="order" class="hidden items-center gap-2 rounded-full border border-gold-500/40 bg-gold-500/10 px-3.5 py-2 text-xs font-medium text-gold-300 hover:bg-gold-500/20 transition">
+          <i data-lucide="shopping-bag" class="h-3.5 w-3.5"></i>
+          <span class="hidden sm:inline">Estimasi:</span>
+          <span id="nav-total-price" class="font-semibold text-white">Rp450.000</span>
+        </button>
+        <button type="button" id="header-primary-cta" data-route="home" data-scroll="contact" class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-gold-500 px-4 py-2 text-xs font-semibold text-obsidian hover:bg-gold-400 transition">
+          <span>Free Consultation</span>
+          <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+        </button>
+        <button id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-zinc-200 hover:bg-white/10">
+          <i data-lucide="menu" class="h-5 w-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Creative Studio Sub-Navigation Bar (visible only in Creative Studio view) -->
+    <div id="cs-subnav" class="hidden border-t border-white/10 bg-charcoal/95">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 overflow-x-auto px-4 py-2.5 sm:px-6 lg:px-8 text-xs">
+        <button type="button" data-route="home" class="shrink-0 inline-flex items-center gap-1.5 font-medium text-gold-300 hover:text-gold-200 transition">
+          <i data-lucide="arrow-left" class="h-3.5 w-3.5"></i>
+          <span>Back to Digital Geekz</span>
+        </button>
+        <div class="flex items-center gap-5 shrink-0 text-zinc-300">
+          <a href="#layanan" class="hover:text-gold-400 transition">Layanan</a>
+          <a href="#rate-card" class="hover:text-gold-400 transition">Rate Card</a>
+          <a href="#portfolio" class="hover:text-gold-400 transition font-medium text-gold-300">Video Showcase</a>
+          <a href="#promo" class="hover:text-gold-400 transition">Promo UMKM</a>
+          <a href="#proses" class="hover:text-gold-400 transition">Proses</a>
+          <a href="#faq" class="hover:text-gold-400 transition">FAQ</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- About The Founder Sub-Navigation Bar (visible only in About The Founder view) -->
+    <div id="founder-subnav" class="hidden border-t border-white/10 bg-charcoal/95">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 overflow-x-auto px-4 py-2.5 sm:px-6 lg:px-8 text-xs">
+        <button type="button" data-route="home" class="shrink-0 inline-flex items-center gap-1.5 font-medium text-gold-300 hover:text-gold-200 transition">
+          <i data-lucide="arrow-left" class="h-3.5 w-3.5"></i>
+          <span>Back to Digital Geekz</span>
+        </button>
+        <div class="flex items-center gap-5 shrink-0 text-zinc-300">
+          <a href="#founder-videos" class="hover:text-gold-400 transition font-medium text-gold-300">Videos</a>
+          <a href="#founder-bio" class="hover:text-gold-400 transition">Bio</a>
+          <a href="#founder-career" class="hover:text-gold-400 transition">Career Path</a>
+          <a href="#founder-highlights" class="hover:text-gold-400 transition">Highlights</a>
+          <a href="#founder-certifications" class="hover:text-gold-400 transition">Certifications</a>
+          <a href="#founder-clients" class="hover:text-gold-400 transition">Clients</a>
+          <a href="#founder-contact" class="hover:text-gold-400 transition font-medium text-gold-300">Contact</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-white/10 bg-charcoal px-4 py-4 space-y-2 text-sm">
+      <button type="button" data-route="home" data-scroll="home-hero" class="mobile-nav-link block w-full text-left rounded-lg px-3 py-2 text-zinc-200 hover:bg-white/5">Home</button>
+      <button type="button" data-route="home" data-scroll="services" class="mobile-nav-link block w-full text-left rounded-lg px-3 py-2 text-zinc-200 hover:bg-white/5">Services</button>
+      <button type="button" data-route="creative-studio" class="mobile-nav-link flex w-full items-center justify-between rounded-lg border border-gold-500/35 bg-gold-500/10 px-3 py-2 font-semibold text-gold-300">
+        <span class="inline-flex items-center gap-2"><i data-lucide="clapperboard" class="h-4 w-4"></i>DG Creative Studio</span>
+        <span class="rounded-full bg-gold-500 px-2 py-0.5 text-[10px] font-bold text-obsidian">NEW</span>
+      </button>
+      <button type="button" data-route="about-founder" class="mobile-nav-link block w-full text-left rounded-lg px-3 py-2 text-zinc-200 hover:bg-white/5">About The Founder</button>
+      <button type="button" data-route="home" data-scroll="contact" class="mobile-nav-link block w-full text-left rounded-lg px-3 py-2 text-zinc-200 hover:bg-white/5">Contact</button>
+      <button type="button" data-route="home" data-scroll="contact" class="mobile-nav-link mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-gold-500 px-4 py-2.5 font-semibold text-obsidian">
+        <i data-lucide="calendar" class="h-4 w-4"></i>
+        Free Consultation
+      </button>
+    </div>
+  </header>
+
+  <!-- ====================================================================== -->
+  <!-- VIEW 1: MAIN DIGITAL GEEKZ HOMEPAGE                                    -->
+  <!-- ====================================================================== -->
+  <main id="view-home">
+
+    <!-- HERO SECTION -->
+    <section id="home-hero" class="relative overflow-hidden border-b border-white/10 dg-grid-bg gold-glow-bg">
+      <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+        <div class="mx-auto max-w-4xl text-center">
+          <!-- New Service Feature Highlight Pill in Hero -->
+          <div class="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-gold-500/40 bg-charcoal/85 px-3.5 py-1.5 text-xs backdrop-blur-md">
+            <span class="rounded-full bg-gold-500 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-obsidian">New Service</span>
+            <span class="text-zinc-200">DG Creative Studio — AI UGC, Video Ads &amp; Brand Films</span>
+            <button type="button" data-route="creative-studio" class="inline-flex items-center gap-1 font-semibold text-gold-400 hover:text-gold-300 transition">
+              <span>Explore</span>
+              <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+            </button>
+          </div>
+
+          <h1 class="mt-7 text-4xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl leading-[1.08]">
+            Transform Your <span class="gold-gradient-text">Business</span> with AI
+          </h1>
+          <p class="mt-5 text-base sm:text-xl font-medium tracking-wide text-zinc-300">
+            Consultation. Transformation. Automation. Agents. <span class="text-gold-400">Creative Studio.</span>
+          </p>
+
+          <!-- Primary Hero CTAs -->
+          <div class="mt-9 flex flex-wrap items-center justify-center gap-3.5">
+            <button type="button" data-route="home" data-scroll="contact" class="inline-flex items-center gap-2 rounded-full bg-gold-500 px-7 py-3.5 text-sm font-bold text-obsidian shadow-lg shadow-gold-500/20 hover:bg-gold-400 transition">
+              <span>Get Free Consultation</span>
+              <i data-lucide="arrow-right" class="h-4 w-4"></i>
+            </button>
+            <button type="button" data-route="home" data-scroll="services" class="inline-flex items-center gap-2 rounded-full border border-gold-500/50 bg-white/5 px-6 py-3.5 text-sm font-semibold text-gold-300 hover:bg-gold-500/10 transition">
+              <i data-lucide="zap" class="h-4 w-4"></i>
+              <span>Explore Services</span>
+            </button>
+            <button type="button" data-route="creative-studio" data-scroll="portfolio" class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-charcoal/80 px-5 py-3.5 text-sm font-semibold text-white hover:border-gold-400/60 hover:text-gold-300 transition">
+              <i data-lucide="play-circle" class="h-4 w-4 text-gold-400"></i>
+              <span>Watch Video Sample</span>
+            </button>
+          </div>
+
+          <!-- 4 Hero Stat Cards -->
+          <div class="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            <div class="glass-card rounded-2xl p-5 text-center border border-gold-500/20">
+              <div class="text-3xl sm:text-4xl font-extrabold text-gold-400">20+</div>
+              <div class="mt-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-400">Years</div>
+            </div>
+            <div class="glass-card rounded-2xl p-5 text-center border border-gold-500/20">
+              <div class="text-3xl sm:text-4xl font-extrabold text-gold-400">500+</div>
+              <div class="mt-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-400">SMEs</div>
+            </div>
+            <div class="glass-card rounded-2xl p-5 text-center border border-gold-500/20">
+              <div class="text-3xl sm:text-4xl font-extrabold text-gold-400">95%</div>
+              <div class="mt-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-400">Success</div>
+            </div>
+            <div class="glass-card rounded-2xl p-5 text-center border border-gold-500/20">
+              <div class="text-3xl sm:text-4xl font-extrabold text-gold-400">24/7</div>
+              <div class="mt-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-400">AI Support</div>
+            </div>
+          </div>
+
+          <!-- Scroll Indicator -->
+          <div class="mt-10 flex justify-center">
+            <button type="button" data-route="home" data-scroll="services" aria-label="Scroll to services" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold-500/30 text-gold-400 hover:bg-gold-500/10 transition">
+              <i data-lucide="chevron-down" class="h-5 w-5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="py-16 sm:py-24 border-b border-white/10">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto">
+          <p class="text-xs font-bold uppercase tracking-[0.22em] text-gold-400">Our Services</p>
+          <h2 class="mt-2 text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+            AI That <span class="text-gold-400">Works</span> For You
+          </h2>
+        </div>
+
+        <!-- 6 Service Cards (Original 5 + NEW DG Creative Studio Featured Card) -->
+        <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="glass-card rounded-2xl p-6 hover:border-gold-500/40 transition flex flex-col justify-between">
+            <div>
+              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-gold-500 text-obsidian">
+                <i data-lucide="briefcase" class="h-6 w-6"></i>
+              </div>
+              <h3 class="mt-5 text-lg font-bold text-white">AI Business Consultation</h3>
+              <p class="mt-2 text-sm text-zinc-400">Strategy, roadmap, ROI.</p>
+            </div>
+            <button type="button" data-route="home" data-scroll="contact" class="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-gold-400 hover:text-gold-300">
+              <span>Discuss Strategy</span>
+              <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+            </button>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 hover:border-gold-500/40 transition flex flex-col justify-between">
+            <div>
+              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-gold-500 text-obsidian">
+                <i data-lucide="layers" class="h-6 w-6"></i>
+              </div>
+              <h3 class="mt-5 text-lg font-bold text-white">Digital Transformation</h3>
+              <p class="mt-2 text-sm text-zinc-400">From legacy to leading edge.</p>
+            </div>
+            <button type="button" data-route="home" data-scroll="contact" class="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-gold-400 hover:text-gold-300">
+              <span>Start Roadmap</span>
+              <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+            </button>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 hover:border-gold-500/40 transition flex flex-col justify-between">
+            <div>
+              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-gold-500 text-obsidian">
+                <i data-lucide="workflow" class="h-6 w-6"></i>
+              </div>
+              <h3 class="mt-5 text-lg font-bold text-white">AI Automation</h3>
+              <p class="mt-2 text-sm text-zinc-400">Less manual work, zero errors.</p>
+            </div>
+            <button type="button" data-route="home" data-scroll="contact" class="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-gold-400 hover:text-gold-300">
+              <span>Automate Workflows</span>
+              <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+            </button>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 hover:border-gold-500/40 transition flex flex-col justify-between">
+            <div>
+              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-gold-500 text-obsidian">
+                <i data-lucide="graduation-cap" class="h-6 w-6"></i>
+              </div>
+              <h3 class="mt-5 text-lg font-bold text-white">AI Training</h3>
+              <p class="mt-2 text-sm text-zinc-400">Upskill your team, fast.</p>
+            </div>
+            <button type="button" data-route="home" data-scroll="contact" class="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-gold-400 hover:text-gold-300">
+              <span>Book Workshop</span>
+              <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+            </button>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 hover:border-gold-500/40 transition flex flex-col justify-between">
+            <div>
+              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-gold-500 text-obsidian">
+                <i data-lucide="bot" class="h-6 w-6"></i>
+              </div>
+              <h3 class="mt-5 text-lg font-bold text-white">AI Agents</h3>
+              <p class="mt-2 text-sm text-zinc-400">Your 24/7 digital workforce.</p>
+            </div>
+            <button type="button" data-route="home" data-scroll="contact" class="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-gold-400 hover:text-gold-300">
+              <span>Deploy Agents</span>
+              <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+            </button>
+          </div>
+
+          <!-- NEW 6th SERVICE CARD: DG CREATIVE STUDIO -->
+          <div class="relative rounded-2xl border border-gold-400/70 bg-gradient-to-br from-gold-500/15 via-surface to-charcoal p-6 gold-border-glow flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-gold-500 text-obsidian">
+                  <i data-lucide="clapperboard" class="h-6 w-6"></i>
+                </div>
+                <span class="rounded-full bg-gold-500 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-obsidian">
+                  New Service
+                </span>
+              </div>
+              <h3 class="mt-5 text-lg font-bold text-white">DG Creative Studio</h3>
+              <p class="mt-2 text-sm text-zinc-300">AI UGC, Video Ads &amp; Brand Films — Big Brand Visuals, Small Business Budgets.</p>
+            </div>
+            <div class="mt-6 flex flex-wrap items-center gap-2.5">
+              <button type="button" data-route="creative-studio" class="inline-flex items-center gap-1.5 rounded-xl bg-gold-500 px-4 py-2 text-xs font-bold text-obsidian hover:bg-gold-400 transition">
+                <span>Open Creative Studio</span>
+                <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+              </button>
+              <button type="button" data-route="creative-studio" data-scroll="portfolio" class="inline-flex items-center gap-1 text-xs font-semibold text-gold-300 hover:text-gold-200 transition">
+                <i data-lucide="play" class="h-3.5 w-3.5 fill-current"></i>
+                <span>Watch Sample</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Feature Highlight Pills -->
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+          <div class="inline-flex items-center gap-2 rounded-full border border-gold-500/30 bg-surface/80 px-5 py-2.5 text-xs font-semibold text-zinc-200">
+            <i data-lucide="award" class="h-4 w-4 text-gold-400"></i>
+            <span>SME Specialist</span>
+          </div>
+          <div class="inline-flex items-center gap-2 rounded-full border border-gold-500/30 bg-surface/80 px-5 py-2.5 text-xs font-semibold text-zinc-200">
+            <i data-lucide="trending-up" class="h-4 w-4 text-gold-400"></i>
+            <span>Cost-Efficient</span>
+          </div>
+          <div class="inline-flex items-center gap-2 rounded-full border border-gold-500/30 bg-surface/80 px-5 py-2.5 text-xs font-semibold text-zinc-200">
+            <i data-lucide="sparkles" class="h-4 w-4 text-gold-400"></i>
+            <span>Non-Techie Friendly</span>
+          </div>
+        </div>
+
+        <div class="mt-9 text-center">
+          <button type="button" data-route="home" data-scroll="contact" class="inline-flex items-center gap-2 rounded-full bg-gold-500 px-7 py-3 text-sm font-bold text-obsidian hover:bg-gold-400 transition">
+            <span>Get Started Today</span>
+            <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCROLLING TAG MARQUEE -->
+    <div class="overflow-hidden border-b border-white/10 bg-obsidian py-5">
+      <div class="marquee-track gap-3">
+        <span class="rounded-full border border-gold-500/30 bg-surface px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-200">AI Automation</span>
+        <span class="rounded-full border border-gold-500/30 bg-surface px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-200">Business Planning</span>
+        <span class="rounded-full border border-gold-500/30 bg-surface px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-200">Content and Marketing Strategy</span>
+        <span class="rounded-full border border-gold-500/40 bg-gold-500/15 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-300">Creative Content &amp; Video Ads</span>
+        <span class="rounded-full border border-gold-500/30 bg-surface px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-200">Leadership</span>
+        <span class="rounded-full border border-gold-500/30 bg-surface px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-200">Digital Transformation Strategy</span>
+        <span class="rounded-full border border-gold-500/30 bg-surface px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-200">Team Management</span>
+        <!-- Duplicate set for seamless loop -->
+        <span class="rounded-full border border-gold-500/30 bg-surface px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-200">AI Automation</span>
+        <span class="rounded-full border border-gold-500/30 bg-surface px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-200">Business Planning</span>
+        <span class="rounded-full border border-gold-500/30 bg-surface px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-200">Content and Marketing Strategy</span>
+        <span class="rounded-full border border-gold-500/40 bg-gold-500/15 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-300">Creative Content &amp; Video Ads</span>
+        <span class="rounded-full border border-gold-500/30 bg-surface px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-200">Leadership</span>
+        <span class="rounded-full border border-gold-500/30 bg-surface px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-200">Digital Transformation Strategy</span>
+        <span class="rounded-full border border-gold-500/30 bg-surface px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-200">Team Management</span>
+      </div>
+    </div>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-16 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto">
+          <p class="text-xs font-bold uppercase tracking-[0.22em] text-gold-400">Get In Touch</p>
+          <h2 class="mt-2 text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+            Ready to <span class="text-gold-400">Transform?</span>
+          </h2>
+        </div>
+
+        <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-gold-500/15 text-gold-400">
+                <i data-lucide="calendar" class="h-5 w-5"></i>
+              </div>
+              <h3 class="mt-4 text-base font-bold text-white">Free Consultation</h3>
+              <p class="mt-1.5 text-xs text-zinc-400">30 min • no obligation</p>
+            </div>
+            <a href="https://wa.me/628129419039?text=Halo%20Digital%20Geekz%2C%20saya%20ingin%20booking%20Free%20Consultation%2030%20menit." target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center justify-center gap-1.5 rounded-xl bg-gold-500 px-4 py-2.5 text-xs font-bold text-obsidian hover:bg-gold-400 transition">
+              <span>Book Now</span>
+              <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+            </a>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-gold-500/15 text-gold-400">
+                <i data-lucide="message-circle" class="h-5 w-5"></i>
+              </div>
+              <h3 class="mt-4 text-base font-bold text-white">1-on-1 Coaching</h3>
+              <p class="mt-1.5 text-xs text-zinc-400">Personalized sessions</p>
+            </div>
+            <a href="https://wa.me/628129419039?text=Halo%20Wenny%2C%20saya%20tertarik%20dengan%201-on-1%20AI%20Coaching." target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center justify-center gap-1.5 rounded-xl border border-gold-500/40 bg-gold-500/10 px-4 py-2.5 text-xs font-semibold text-gold-300 hover:bg-gold-500/20 transition">
+              <span>Chat on WhatsApp</span>
+            </a>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-gold-500/15 text-gold-400">
+                <i data-lucide="linkedin" class="h-5 w-5"></i>
+              </div>
+              <h3 class="mt-4 text-base font-bold text-white">Professional Network</h3>
+              <p class="mt-1.5 text-xs text-zinc-400">Insights &amp; success stories</p>
+            </div>
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-semibold text-zinc-200 hover:border-gold-400/50 hover:text-gold-300 transition">
+              <span>Connect</span>
+            </a>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 border border-gold-500/35 flex flex-col justify-between">
+            <div>
+              <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-gold-500 text-obsidian">
+                <i data-lucide="bot" class="h-5 w-5"></i>
+              </div>
+              <h3 class="mt-4 text-base font-bold text-white">AI Chat — Available 24/7</h3>
+              <p class="mt-1.5 text-xs text-zinc-400">Instant answers from my AI agent, any time.</p>
+            </div>
+            <button type="button" id="open-ai-chat-btn" class="mt-6 inline-flex items-center justify-center gap-1.5 rounded-xl bg-gold-500 px-4 py-2.5 text-xs font-bold text-obsidian hover:bg-gold-400 transition">
+              <span>Start AI Chat</span>
+              <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================== -->
+  <!-- VIEW 2: DEDICATED DG CREATIVE STUDIO PAGE (#/creative-studio)          -->
+  <!-- ====================================================================== -->
+  <div id="view-creative-studio" class="hidden">
+<!-- 1. HERO BANNER -->
+  <section id="cs-hero" class="relative overflow-hidden border-b border-white/10">
+    <div class="absolute inset-0 z-0">
+      <img
+        src="assets/images/cs-hero.jpg"
+        alt="DG Creative Studio Cinematic Production"
+        class="h-full w-full object-cover object-center opacity-75"
+      />
+      <div class="hero-vignette absolute inset-0"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 rounded-full border border-gold-500/35 bg-obsidian/70 px-3.5 py-1.5 text-xs font-medium text-gold-300 backdrop-blur-sm">
+          <span class="h-2 w-2 rounded-full bg-gold-400 animate-pulse-soft"></span>
+          <span>DIGITAL SALES KIT • digitalgeekz.biz.id/creative-studio</span>
+        </div>
+
+        <h1 class="mt-6 font-serif text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl leading-[1.12]">
+          Big Brand Visuals.<br />
+          <span class="gold-gradient-text">Small Business Budgets.</span>
+        </h1>
+
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-zinc-300 sm:text-lg">
+          Wujudkan video iklan profesional untuk bisnis Anda dengan teknologi AI dan creative storytelling. Tanpa biaya sewa studio mahal, tanpa ribet koordinasi syuting.
+        </p>
+
+        <div class="mt-6 inline-flex items-center gap-3 rounded-xl border border-white/10 bg-obsidian/75 px-4 py-2.5 backdrop-blur-sm">
+          <span class="text-xs uppercase tracking-widest text-zinc-400">Investasi</span>
+          <span class="h-4 w-px bg-white/15"></span>
+          <span class="text-sm font-semibold text-gold-300 sm:text-base">Mulai dari Rp250.000/video</span>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3.5">
+          <a href="#rate-card" class="inline-flex items-center gap-2 rounded-full bg-gold-500 px-6 py-3.5 text-sm font-semibold text-obsidian shadow-lg shadow-gold-500/20 hover:bg-gold-400 transition">
+            <span>Pilih Paket Anda</span>
+            <i data-lucide="arrow-right" class="h-4 w-4"></i>
+          </a>
+          <button id="open-finder-btn" type="button" class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3.5 text-sm font-medium text-white backdrop-blur-sm hover:border-gold-400/50 hover:bg-white/10 transition">
+            <i data-lucide="sparkles" class="h-4 w-4 text-gold-400"></i>
+            <span>Bantu Saya Pilih Paket</span>
+          </button>
+        </div>
+
+        <div class="mt-10 grid grid-cols-3 gap-4 border-t border-white/10 pt-6 max-w-lg">
+          <div>
+            <div class="text-lg font-bold text-white sm:text-xl">3–5 Hari</div>
+            <div class="text-xs text-zinc-400">Estimasi delivery</div>
+          </div>
+          <div>
+            <div class="text-lg font-bold text-white sm:text-xl">9:16 & 16:9</div>
+            <div class="text-xs text-zinc-400">Siap Reels, TikTok & Ads</div>
+          </div>
+          <div>
+            <div class="text-lg font-bold text-white sm:text-xl">100% Custom</div>
+            <div class="text-xs text-zinc-400">Script & visual brand Anda</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. OUR SERVICES -->
+  <section id="layanan" class="py-16 sm:py-20 border-b border-white/10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">Our Services</p>
+          <h2 class="mt-2 font-serif text-3xl font-semibold text-white sm:text-4xl">Solusi Visual untuk Setiap Tahap Bisnis</h2>
+        </div>
+        <p class="max-w-md text-sm text-zinc-400">
+          Dari konten harian yang organik hingga iklan komersial berkelas TVC — semua dirancang untuk mendorong perhatian dan konversi.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        <!-- Service 1 -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between hover:border-gold-500/40 transition group">
+          <div>
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-gold-500/10 text-gold-400 border border-gold-500/25">
+              <i data-lucide="smartphone" class="h-5 w-5"></i>
+            </div>
+            <h3 class="mt-5 text-xl font-semibold text-white">AI UGC</h3>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+              Video bergaya ulasan creator & testimoni natural menggunakan AI talent yang ekspresif. Efektif membangun trust di TikTok, Instagram Reels, dan Shopee Video.
+            </p>
+            <ul class="mt-4 space-y-2 text-xs text-zinc-300">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="h-3.5 w-3.5 text-gold-400"></i>Hook langsung menyentuh pain point audiens</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="h-3.5 w-3.5 text-gold-400"></i>Tanpa biaya endorsement & kirim barang</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="h-3.5 w-3.5 text-gold-400"></i>Mulai Rp250.000 / video</li>
+            </ul>
+          </div>
+          <button type="button" data-jump-category="ugc" class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-gold-400 group-hover:text-gold-300">
+            <span>Lihat Paket AI UGC</span>
+            <i data-lucide="arrow-right" class="h-4 w-4"></i>
+          </button>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between hover:border-gold-500/40 transition group">
+          <div>
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-gold-500/10 text-gold-400 border border-gold-500/25">
+              <i data-lucide="clapperboard" class="h-5 w-5"></i>
+            </div>
+            <h3 class="mt-5 text-xl font-semibold text-white">Video Ads</h3>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+              Iklan komersial berestetika tinggi dengan shot produk dramatis, transisi dinamis, dan narasi persuasif. Dirancang khusus untuk performa Meta Ads & TikTok Ads.
+            </p>
+            <ul class="mt-4 space-y-2 text-xs text-zinc-300">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="h-3.5 w-3.5 text-gold-400"></i>Visual sekelas brand besar (TVC feel)</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="h-3.5 w-3.5 text-gold-400"></i>Struktur Hook – Problem – Solution – CTA</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="h-3.5 w-3.5 text-gold-400"></i>Mulai Rp650.000 / video</li>
+            </ul>
+          </div>
+          <button type="button" data-jump-category="ads" class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-gold-400 group-hover:text-gold-300">
+            <span>Lihat Paket Video Ads</span>
+            <i data-lucide="arrow-right" class="h-4 w-4"></i>
+          </button>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between hover:border-gold-500/40 transition group">
+          <div>
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-gold-500/10 text-gold-400 border border-gold-500/25">
+              <i data-lucide="film" class="h-5 w-5"></i>
+            </div>
+            <h3 class="mt-5 text-xl font-semibold text-white">Short Movie</h3>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+              Film pendek & brand storytelling sinematik yang menggugah emosi. Ideal untuk peluncuran produk flagship, campaign musiman, dan company profile modern.
+            </p>
+            <ul class="mt-4 space-y-2 text-xs text-zinc-300">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="h-3.5 w-3.5 text-gold-400"></i>Alur cerita orisinal & karakter konsisten</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="h-3.5 w-3.5 text-gold-400"></i>Sound design & color grading sinematik</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="h-3.5 w-3.5 text-gold-400"></i>Mulai Rp1.750.000 / produksi</li>
+            </ul>
+          </div>
+          <button type="button" data-jump-category="movie" class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-gold-400 group-hover:text-gold-300">
+            <span>Lihat Paket Short Movie</span>
+            <i data-lucide="arrow-right" class="h-4 w-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. INTERACTIVE RATE CARD -->
+  <section id="rate-card" class="py-16 sm:py-24 border-b border-white/10 bg-charcoal/50">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">Interactive Rate Card</p>
+        <h2 class="mt-2 font-serif text-3xl font-semibold text-white sm:text-4xl">Find Your Perfect Package</h2>
+        <p class="mt-3 text-sm text-zinc-400 sm:text-base">
+          Pilih layanan sesuai kebutuhan bisnis Anda. Klik <span class="text-white font-medium">Pilih paket</span> untuk langsung menyusun estimasi di Digital Sales Kit ini.
+        </p>
+      </div>
+
+      <!-- Smart Goal Recommender (Interactive Helper) -->
+      <div id="finder-panel" class="mt-8 mx-auto max-w-4xl rounded-2xl border border-gold-500/25 bg-obsidian/70 p-4 sm:p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 text-xs font-medium text-gold-300">
+            <i data-lucide="compass" class="h-4 w-4 shrink-0"></i>
+            <span>Bingung mulai dari mana? Pilih tujuan bisnis Anda:</span>
+          </div>
+          <span id="finder-hint" class="text-xs text-zinc-400">Rekomendasi otomatis akan muncul</span>
+        </div>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <button type="button" data-goal="ugc-growth" class="goal-pill rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs text-zinc-200 hover:border-gold-400/60 hover:text-gold-300 transition">
+            Baru tes jualan di TikTok / Reels
+          </button>
+          <button type="button" data-goal="ads-performance" class="goal-pill rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs text-zinc-200 hover:border-gold-400/60 hover:text-gold-300 transition">
+            Scale-up Meta Ads / TikTok Ads
+          </button>
+          <button type="button" data-goal="movie-signature" class="goal-pill rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs text-zinc-200 hover:border-gold-400/60 hover:text-gold-300 transition">
+            Launching brand / produk flagship
+          </button>
+          <button type="button" data-goal="retainer-growth" class="goal-pill rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs text-zinc-200 hover:border-gold-400/60 hover:text-gold-300 transition">
+            Butuh stok konten rutin tiap bulan
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Tabs -->
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-2.5" role="tablist" aria-label="Kategori Layanan">
+        <button type="button" role="tab" data-category="ugc" class="category-tab tab-active rounded-full px-5 py-2.5 text-sm transition">
+          AI UGC
+        </button>
+        <button type="button" role="tab" data-category="ads" class="category-tab tab-inactive rounded-full px-5 py-2.5 text-sm transition">
+          Video Ads
+        </button>
+        <button type="button" role="tab" data-category="movie" class="category-tab tab-inactive rounded-full px-5 py-2.5 text-sm transition">
+          Short Movie
+        </button>
+        <button type="button" role="tab" data-category="retainer" class="category-tab tab-inactive rounded-full px-5 py-2.5 text-sm transition">
+          Bulanan
+        </button>
+      </div>
+
+      <!-- Dynamic Pricing Cards Grid -->
+      <div id="pricing-grid" class="mt-10 grid gap-6 lg:grid-cols-3"></div>
+    </div>
+  </section>
+
+  <!-- 4. PORTFOLIO GALLERY -->
+    <section id="portfolio" class="py-16 sm:py-20 border-b border-white/10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">Playable Video Showcase</p>
+          <h2 class="mt-2 font-serif text-3xl font-semibold text-white sm:text-4xl">Showcase Kualitas Visual Kami</h2>
+          <p class="mt-2 max-w-2xl text-sm text-zinc-400">Putar langsung sample video iklan AI kami di dalam website — siap untuk Meta Ads, TikTok Ads, dan Reels.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-portfolio-filter="all" class="portfolio-filter-btn rounded-full bg-gold-500 px-4 py-1.5 text-xs font-semibold text-obsidian transition">Semua</button>
+          <button type="button" data-portfolio-filter="ads" class="portfolio-filter-btn rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium text-zinc-300 hover:border-gold-400/40 transition">Video Ads</button>
+          <button type="button" data-portfolio-filter="ugc" class="portfolio-filter-btn rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium text-zinc-300 hover:border-gold-400/40 transition">AI UGC</button>
+          <button type="button" data-portfolio-filter="movie" class="portfolio-filter-btn rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium text-zinc-300 hover:border-gold-400/40 transition">Short Movie</button>
+        </div>
+      </div>
+
+      <!-- Featured Inline Playable Video Showcase -->
+      <div class="mt-8 rounded-3xl border border-gold-500/35 bg-charcoal/90 p-4 sm:p-6 gold-border-glow">
+        <div class="grid gap-6 lg:grid-cols-12 items-center">
+          <div class="lg:col-span-8">
+            <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-black aspect-video">
+              <video
+                id="featured-video-player"
+                class="h-full w-full object-contain bg-black"
+                controls
+                playsinline
+                preload="metadata"
+                poster="assets/images/molle-poster.jpg"
+              ></video>
+            </div>
+          </div>
+          <div class="lg:col-span-4 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
+                <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse-soft"></span>
+                <span id="featured-video-badge">Playable Video Sample • HD MP4</span>
+              </div>
+              <h3 id="featured-video-title" class="mt-3 font-serif text-2xl font-semibold text-white">MOLLÉ — Luxury Personal Care Video Ad</h3>
+              <p id="featured-video-desc" class="mt-2 text-xs sm:text-sm leading-relaxed text-zinc-300">
+                Contoh video iklan komersial AI dengan pencahayaan studio premium, gerak kamera sinematik, dan pacing tajam untuk brand personal care &amp; beauty.
+              </p>
+              <div id="featured-video-meta" class="mt-3 flex flex-wrap gap-2 text-[11px] text-zinc-300">
+                <span class="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1">Durasi: 10 detik</span>
+                <span class="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1">16:9 Full HD</span>
+                <span class="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1">Video Ads</span>
+              </div>
+            </div>
+
+            <!-- Scalable Video Sample Playlist (Ready for 2–3 additional client samples) -->
+            <div class="rounded-2xl border border-white/10 bg-obsidian/70 p-3.5">
+              <div class="flex items-center justify-between text-[11px] uppercase tracking-wider text-zinc-400 mb-2.5">
+                <span>Client Video Samples</span>
+                <span id="video-slot-counter" class="text-gold-300 font-semibold">2 Live • 2 Slots Ready</span>
+              </div>
+              <div id="featured-playlist" class="space-y-2"></div>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5 pt-1">
+              <button type="button" id="featured-order-btn" class="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-gold-500 px-4 py-2.5 text-xs font-semibold text-obsidian hover:bg-gold-400 transition">
+                <span>Pesan Gaya Video Ini</span>
+                <i data-lucide="arrow-right" class="h-4 w-4"></i>
+              </button>
+              <button type="button" id="featured-fullscreen-modal-btn" class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-xs font-medium text-zinc-200 hover:border-gold-400/50 hover:text-gold-300 transition">
+                <i data-lucide="maximize-2" class="h-3.5 w-3.5"></i>
+                <span>Mode Theater</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filterable Portfolio Grid -->
+      <div id="portfolio-grid" class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4"></div>
+    </div>
+  </section>
+
+  <!-- 5. SPECIAL OFFERS (PROMO KHUSUS UMKM) -->
+  <section id="promo" class="py-16 sm:py-20 border-b border-white/10 bg-gradient-to-b from-charcoal/80 to-obsidian">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl border border-gold-500/35 bg-gradient-to-br from-gold-500/12 via-charcoal to-obsidian p-6 sm:p-10 gold-border-glow">
+        <div class="grid gap-8 lg:grid-cols-12 items-center">
+          <div class="lg:col-span-7">
+            <div class="inline-flex items-center gap-2 rounded-full bg-gold-500/20 px-3.5 py-1 text-xs font-semibold text-gold-300 border border-gold-500/35">
+              <i data-lucide="tag" class="h-3.5 w-3.5"></i>
+              <span>SPECIAL OFFERS • PROMO KHUSUS UMKM</span>
+            </div>
+            <h2 class="mt-4 font-serif text-3xl font-semibold text-white sm:text-4xl">
+              Mulai Scale-Up Brand Lokal Tanpa Beban Produksi
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-zinc-300 sm:text-base">
+              Kami mendukung UMKM Indonesia tampil setara brand nasional. Aktifkan promo di bawah ini dan potongan harga akan langsung terhitung di estimasi pesanan Anda.
+            </p>
+
+            <div class="mt-6 grid gap-3 sm:grid-cols-2">
+              <div class="rounded-2xl border border-white/10 bg-obsidian/70 p-4">
+                <div class="text-xs font-semibold uppercase tracking-wider text-gold-400">First Order UMKM</div>
+                <div class="mt-1 text-lg font-bold text-white">Diskon 15% Langsung</div>
+                <p class="mt-1 text-xs text-zinc-400">Berlaku untuk semua paket satuan AI UGC, Video Ads, dan Short Movie.</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-obsidian/70 p-4">
+                <div class="text-xs font-semibold uppercase tracking-wider text-gold-400">Bonus Konsultasi</div>
+                <div class="mt-1 text-lg font-bold text-white">Gratis Riset Hook & Script</div>
+                <p class="mt-1 text-xs text-zinc-400">Termasuk 2 ide angle iklan untuk produk terlaris Anda sebelum produksi.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl border border-gold-500/30 bg-obsidian/90 p-6">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Kode Promo UMKM</span>
+                <span class="rounded-md bg-gold-500/15 px-2.5 py-1 font-mono text-xs font-bold text-gold-300 border border-gold-500/30">UMKM15</span>
+              </div>
+              <p class="mt-3 text-sm text-zinc-300">
+                Klik tombol di bawah untuk menerapkan diskon 15% otomatis pada paket yang Anda pilih.
+              </p>
+              <button id="toggle-promo-btn" type="button" class="mt-5 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gold-500 px-5 py-3 text-sm font-semibold text-obsidian hover:bg-gold-400 transition">
+                <i data-lucide="sparkles" class="h-4 w-4"></i>
+                <span id="toggle-promo-label">Aktifkan Promo UMKM (-15%)</span>
+              </button>
+              <p id="promo-status-note" class="mt-3 text-center text-xs text-zinc-400">
+                Belum aktif — klik untuk melihat harga setelah diskon.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. MONTHLY RETAINER -->
+  <section id="retainer" class="py-16 sm:py-20 border-b border-white/10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-5">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">Monthly Retainer</p>
+          <h2 class="mt-2 font-serif text-3xl font-semibold text-white sm:text-4xl">
+            Tim Kreatif AI Pribadi untuk Konten Rutin Bulanan
+          </h2>
+          <p class="mt-4 text-sm leading-relaxed text-zinc-400 sm:text-base">
+            Algoritma media sosial dan performa iklan butuh variasi kreatif yang konsisten. Dengan paket berlangganan bulanan, Anda hemat hingga <span class="text-gold-300 font-semibold">22%</span> dan selalu punya stok video siap tayang setiap minggu.
+          </p>
+          <div class="mt-6 space-y-3 text-sm text-zinc-300">
+            <div class="flex items-start gap-3">
+              <i data-lucide="check-circle-2" class="h-5 w-5 text-gold-400 shrink-0 mt-0.5"></i>
+              <span>Kalender konten & perencanaan hook bulanan sesuai promo bisnis Anda</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="check-circle-2" class="h-5 w-5 text-gold-400 shrink-0 mt-0.5"></i>
+              <span>Konsistensi karakter brand & gaya visual di seluruh kampanye</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="check-circle-2" class="h-5 w-5 text-gold-400 shrink-0 mt-0.5"></i>
+              <span>Prioritas antrean produksi tanpa biaya komitmen tahunan</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 grid gap-4 sm:grid-cols-3">
+          <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-medium text-zinc-400">4 Video / Bulan</div>
+              <h3 class="mt-1 text-lg font-semibold text-white">Starter Retainer</h3>
+              <div class="mt-3 text-2xl font-bold text-gold-300">Rp1.800.000</div>
+              <div class="text-xs text-zinc-400">Rp450rb / video • 1x revisi</div>
+            </div>
+            <button type="button" data-select-pkg="retainer-starter" class="mt-5 w-full rounded-xl border border-white/15 bg-white/5 py-2.5 text-xs font-semibold text-white hover:border-gold-400 hover:text-gold-300 transition">
+              Pilih Paket Ini
+            </button>
+          </div>
+
+          <div class="rounded-2xl border border-gold-500/60 bg-gold-500/10 p-5 flex flex-col justify-between gold-border-glow">
+            <div>
+              <div class="inline-block rounded-full bg-gold-500 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-obsidian">Paling Populer</div>
+              <h3 class="mt-2 text-lg font-semibold text-white">Growth Retainer</h3>
+              <div class="mt-3 text-2xl font-bold text-white">Rp3.200.000</div>
+              <div class="text-xs text-gold-300">8 Video Mix • Hemat 15%</div>
+            </div>
+            <button type="button" data-select-pkg="retainer-growth" class="mt-5 w-full rounded-xl bg-gold-500 py-2.5 text-xs font-semibold text-obsidian hover:bg-gold-400 transition">
+              Pilih Paket Ini
+            </button>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-medium text-zinc-400">16 Video + 1 Film</div>
+              <h3 class="mt-1 text-lg font-semibold text-white">Scale-Up Partner</h3>
+              <div class="mt-3 text-2xl font-bold text-gold-300">Rp5.800.000</div>
+              <div class="text-xs text-zinc-400">Hemat 22% • Priority queue</div>
+            </div>
+            <button type="button" data-select-pkg="retainer-scale" class="mt-5 w-full rounded-xl border border-white/15 bg-white/5 py-2.5 text-xs font-semibold text-white hover:border-gold-400 hover:text-gold-300 transition">
+              Pilih Paket Ini
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. ADDITIONAL SERVICES (INTERACTIVE ADD-ONS) -->
+  <section id="addons" class="py-16 sm:py-20 border-b border-white/10 bg-charcoal/40">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">Additional Services</p>
+          <h2 class="mt-2 font-serif text-3xl font-semibold text-white sm:text-4xl">Sesuaikan dengan Kebutuhan Campaign</h2>
+        </div>
+        <p class="max-w-md text-sm text-zinc-400">
+          Klik layanan tambahan di bawah ini untuk langsung menambahkannya ke ringkasan estimasi Anda.
+        </p>
+      </div>
+
+      <div id="addons-grid" class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </div>
+  </section>
+
+  <!-- 8. PRODUCTION PROCESS -->
+  <section id="proses" class="py-16 sm:py-20 border-b border-white/10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">Production Process</p>
+        <h2 class="mt-2 font-serif text-3xl font-semibold text-white sm:text-4xl">Alur Pemesanan hingga Delivery</h2>
+        <p class="mt-3 text-sm text-zinc-400">Proses ringkas, transparan, dan minim revisi bolak-balik.</p>
+      </div>
+
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="glass-card rounded-2xl p-6 relative">
+          <div class="flex items-center justify-between">
+            <span class="font-serif text-3xl font-bold text-gold-500/40">01</span>
+            <i data-lucide="message-square-text" class="h-5 w-5 text-gold-400"></i>
+          </div>
+          <h3 class="mt-4 text-base font-semibold text-white">Brief & Konsultasi</h3>
+          <p class="mt-2 text-xs leading-relaxed text-zinc-400">
+            Kirim foto produk, keunggulan utama, dan target audiens via WhatsApp. Kami bantu pilih angle paling menjual.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 relative">
+          <div class="flex items-center justify-between">
+            <span class="font-serif text-3xl font-bold text-gold-500/40">02</span>
+            <i data-lucide="file-text" class="h-5 w-5 text-gold-400"></i>
+          </div>
+          <h3 class="mt-4 text-base font-semibold text-white">Script & Storyboard</h3>
+          <p class="mt-2 text-xs leading-relaxed text-zinc-400">
+            Tim kreatif menyusun hook, naskah voiceover, dan rancangan adegan untuk Anda setujui sebelum produksi.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 relative">
+          <div class="flex items-center justify-between">
+            <span class="font-serif text-3xl font-bold text-gold-500/40">03</span>
+            <i data-lucide="wand-2" class="h-5 w-5 text-gold-400"></i>
+          </div>
+          <h3 class="mt-4 text-base font-semibold text-white">Produksi AI & Editing</h3>
+          <p class="mt-2 text-xs leading-relaxed text-zinc-400">
+            Generasi visual sinematik, AI talent, voiceover, sound effect, subtitle, dan color grading sesuai identitas brand.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 relative">
+          <div class="flex items-center justify-between">
+            <span class="font-serif text-3xl font-bold text-gold-500/40">04</span>
+            <i data-lucide="send" class="h-5 w-5 text-gold-400"></i>
+          </div>
+          <h3 class="mt-4 text-base font-semibold text-white">Revisi & Final Delivery</h3>
+          <p class="mt-2 text-xs leading-relaxed text-zinc-400">
+            Anda review preview video, ajukan revisi sesuai kuota paket, lalu file master Full HD siap tayang dikirim via Drive.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. FAQ -->
+  <section id="faq" class="py-16 sm:py-20 border-b border-white/10 bg-charcoal/40">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">FAQ</p>
+        <h2 class="mt-2 font-serif text-3xl font-semibold text-white sm:text-4xl">Pertanyaan Umum & Ketentuan</h2>
+      </div>
+
+      <div id="faq-list" class="mt-10 space-y-3"></div>
+    </div>
+  </section>
+
+  <!-- 10. CONTACT & ORDER (INTERACTIVE DIGITAL SALES KIT BUILDER) -->
+  <section id="order" class="py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">Contact & Order</p>
+        <h2 class="mt-2 font-serif text-3xl font-semibold text-white sm:text-4xl">Siap Wujudkan Video Iklan Bisnis Anda?</h2>
+        <p class="mt-3 text-sm text-zinc-400">
+          Periksa ringkasan paket pilihan Anda, lengkapi detail singkat, lalu kirim langsung ke WhatsApp DG Creative Studio.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-8 lg:grid-cols-12 items-start">
+        <!-- Left: Live Estimator Summary -->
+        <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8 gold-border-glow">
+          <div class="flex items-center justify-between border-b border-white/10 pb-4">
+            <div>
+              <h3 class="text-lg font-semibold text-white">Ringkasan Pilihan Paket</h3>
+              <p class="text-xs text-zinc-400">Otomatis tersinkron dengan pilihan Anda</p>
+            </div>
+            <button id="reset-selection-btn" type="button" class="text-xs text-zinc-400 hover:text-gold-400 transition">
+              Reset
+            </button>
+          </div>
+
+          <div class="mt-5 space-y-4">
+            <div class="rounded-2xl border border-gold-500/30 bg-gold-500/10 p-4">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span id="summary-category" class="text-[11px] font-semibold uppercase tracking-wider text-gold-400">AI UGC</span>
+                  <h4 id="summary-package-name" class="mt-0.5 text-base font-bold text-white">UGC Growth</h4>
+                  <p id="summary-package-meta" class="mt-1 text-xs text-zinc-300">30–45 detik • Custom script • 4–6 scenes • 2x revisi</p>
+                </div>
+                <div id="summary-package-price" class="text-sm font-bold text-white whitespace-nowrap">Rp450.000</div>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-xs font-medium uppercase tracking-wider text-zinc-400">Add-ons Terpilih</div>
+              <div id="summary-addons-list" class="mt-2 space-y-2 text-sm text-zinc-300">
+                <p class="text-xs text-zinc-500 italic">Belum ada add-on dipilih.</p>
+              </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-4 space-y-2 text-sm">
+              <div class="flex justify-between text-zinc-400">
+                <span>Subtotal</span>
+                <span id="summary-subtotal">Rp450.000</span>
+              </div>
+              <div id="summary-discount-row" class="hidden justify-between text-emerald-400">
+                <span>Promo UMKM (UMKM15 -15%)</span>
+                <span id="summary-discount">-Rp0</span>
+              </div>
+              <div class="flex items-baseline justify-between pt-2 border-t border-white/10">
+                <span class="text-sm font-semibold text-white">Estimasi Total</span>
+                <span id="summary-total" class="font-serif text-2xl font-bold text-gold-300">Rp450.000</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 rounded-xl border border-white/10 bg-obsidian/70 p-4 text-xs text-zinc-400 space-y-1.5">
+            <div class="flex items-center gap-2 text-zinc-200 font-medium">
+              <i data-lucide="shield-check" class="h-4 w-4 text-gold-400"></i>
+              <span>Ketentuan Pembayaran Transparan</span>
+            </div>
+            <p>DP 50% setelah konsep & script disetujui. Pelunasan 50% sebelum file final HD dikirim.</p>
+          </div>
+        </div>
+
+        <!-- Right: Brief Form + WhatsApp CTA -->
+        <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8">
+          <h3 class="text-lg font-semibold text-white">Form Konsultasi & Pemesanan Cepat</h3>
+          <p class="mt-1 text-xs text-zinc-400">Isi data singkat ini agar pesan WhatsApp Anda langsung terformat rapi.</p>
+
+          <form id="order-form" class="mt-6 space-y-4">
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="client-name" class="block text-xs font-medium text-zinc-300 mb-1.5">Nama Anda</label>
+                <input id="client-name" type="text" placeholder="Contoh: Rina Wijaya" class="w-full rounded-xl border border-white/10 bg-obsidian px-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-gold-500 focus:outline-none" />
+              </div>
+              <div>
+                <label for="brand-name" class="block text-xs font-medium text-zinc-300 mb-1.5">Nama Brand / Bisnis</label>
+                <input id="brand-name" type="text" placeholder="Contoh: Kopi Senja / GlowSkin ID" class="w-full rounded-xl border border-white/10 bg-obsidian px-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-gold-500 focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="business-niche" class="block text-xs font-medium text-zinc-300 mb-1.5">Kategori Bisnis</label>
+                <select id="business-niche" class="w-full rounded-xl border border-white/10 bg-obsidian px-4 py-2.5 text-sm text-white focus:border-gold-500 focus:outline-none">
+                  <option value="Skincare & Beauty">Skincare & Beauty</option>
+                  <option value="F&B / Kuliner">F&B / Kuliner</option>
+                  <option value="Fashion & Lifestyle">Fashion & Lifestyle</option>
+                  <option value="Jasa / Konsultan / Edukasi">Jasa / Konsultan / Edukasi</option>
+                  <option value="Properti / Otomotif / Lainnya">Properti / Otomotif / Lainnya</option>
+                </select>
+              </div>
+              <div>
+                <label for="target-platform" class="block text-xs font-medium text-zinc-300 mb-1.5">Target Tayang Utama</label>
+                <select id="target-platform" class="w-full rounded-xl border border-white/10 bg-obsidian px-4 py-2.5 text-sm text-white focus:border-gold-500 focus:outline-none">
+                  <option value="TikTok & Instagram Reels (9:16)">TikTok & Instagram Reels (9:16)</option>
+                  <option value="Meta Ads / TikTok Ads">Meta Ads / TikTok Ads</option>
+                  <option value="YouTube / Website (16:9)">YouTube / Website (16:9)</option>
+                  <option value="Multi-Platform">Multi-Platform</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="brief-notes" class="block text-xs font-medium text-zinc-300 mb-1.5">Catatan Singkat / Produk yang Ingin Diiklankan (Opsional)</label>
+              <textarea id="brief-notes" rows="3" placeholder="Ceritakan singkat produk, promo, atau referensi gaya video yang Anda inginkan..." class="w-full rounded-xl border border-white/10 bg-obsidian px-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-gold-500 focus:outline-none"></textarea>
+            </div>
+
+            <!-- Live WhatsApp Message Preview -->
+            <div class="rounded-2xl border border-white/10 bg-obsidian/80 p-4">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Preview Pesan WhatsApp</span>
+                <button id="copy-brief-btn" type="button" class="inline-flex items-center gap-1 text-xs text-gold-400 hover:text-gold-300 transition">
+                  <i data-lucide="copy" class="h-3.5 w-3.5"></i>
+                  <span>Salin Teks</span>
+                </button>
+              </div>
+              <pre id="wa-preview" class="whitespace-pre-wrap font-sans text-xs leading-relaxed text-zinc-300"></pre>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <button type="submit" class="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-semibold text-obsidian hover:bg-emerald-400 transition shadow-lg shadow-emerald-500/20">
+                <i data-lucide="message-circle" class="h-4 w-4"></i>
+                <span>Kirim Brief & Konsultasi via WhatsApp</span>
+              </button>
+              <a id="direct-email-btn" href="mailto:wenny17@gmail.com?subject=Konsultasi%20DG%20Creative%20Studio" class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3.5 text-sm font-medium text-zinc-200 hover:border-gold-400/50 hover:text-white transition">
+                <i data-lucide="mail" class="h-4 w-4 text-gold-400"></i>
+                <span>Email</span>
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- VIEW 3: DEDICATED ABOUT THE FOUNDER PAGE (#/about-founder)             -->
+  <!-- Grounded from https://wennyyuniar.lovable.app/                         -->
+  <!-- ====================================================================== -->
+  <div id="view-about-founder" class="hidden">
+    <!-- Founder Hero -->
+    <section id="founder-hero" class="relative overflow-hidden border-b border-white/10 dg-grid-bg gold-glow-bg">
+      <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+        <div class="max-w-4xl">
+          <p class="text-xs font-bold uppercase tracking-[0.22em] text-gold-400">Portfolio · Jakarta, Indonesia</p>
+          <h1 class="mt-4 text-4xl font-extrabold tracking-tight text-white sm:text-6xl leading-[1.08]">
+            Wenny <span class="gold-gradient-text">Yuniar</span>
+          </h1>
+          <p class="mt-2 text-2xl sm:text-4xl font-bold tracking-tight text-zinc-400">
+            AI Business Strategist &amp; Trainer.
+          </p>
+          <p class="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-zinc-300">
+            Helping non-tech leaders win the AI era — 20+ years across retail, e-commerce and digital tech.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3.5">
+            <a href="#founder-contact" class="inline-flex items-center gap-2 rounded-full bg-gold-500 px-6 py-3 text-xs font-bold text-obsidian hover:bg-gold-400 transition">
+              <span>Let's Talk</span>
+              <i data-lucide="arrow-right" class="h-4 w-4"></i>
+            </a>
+            <a href="#founder-career" class="inline-flex items-center gap-2 rounded-full border border-gold-500/45 bg-white/5 px-6 py-3 text-xs font-semibold text-gold-300 hover:bg-gold-500/10 transition">
+              <span>See My Work</span>
+            </a>
+            <a href="https://wennyyuniar.lovable.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-charcoal/80 px-5 py-3 text-xs font-medium text-zinc-200 hover:border-gold-400/50 hover:text-gold-300 transition">
+              <span>Full Founder Portfolio</span>
+              <i data-lucide="external-link" class="h-3.5 w-3.5"></i>
+            </a>
+          </div>
+
+          <!-- Stats Row -->
+          <div class="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div class="glass-card rounded-2xl p-5 border border-gold-500/20">
+              <div class="text-3xl font-extrabold text-gold-400">20+</div>
+              <div class="mt-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-400">Years of Experience</div>
+            </div>
+            <div class="glass-card rounded-2xl p-5 border border-gold-500/20">
+              <div class="text-3xl font-extrabold text-gold-400">4</div>
+              <div class="mt-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-400">Active Ventures</div>
+            </div>
+            <div class="glass-card rounded-2xl p-5 border border-gold-500/20">
+              <div class="text-3xl font-extrabold text-gold-400">50+</div>
+              <div class="mt-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-400">Talks &amp; Webinars</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Founder Videos Section (UGC Intro Pitch + 2026 Portfolio Presentation) -->
+    <section id="founder-videos" class="py-16 sm:py-20 border-b border-white/10">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.22em] text-gold-400">Watch &amp; Meet Wenny</p>
+            <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+              Founder Intro &amp; <span class="text-gold-400">Portfolio Showcase</span>
+            </h2>
+          </div>
+          <span class="inline-flex items-center gap-2 self-start sm:self-auto rounded-full border border-emerald-400/40 bg-emerald-500/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
+            <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse-soft"></span>
+            <span>2 Playable HD Videos</span>
+          </span>
+        </div>
+
+        <div class="mt-8 grid gap-6 lg:grid-cols-2">
+          <!-- Video 1: Founder UGC Intro Pitch -->
+          <div class="glass-card rounded-3xl overflow-hidden border border-gold-500/35 gold-border-glow flex flex-col">
+            <div class="relative aspect-video bg-black">
+              <video
+                id="founder-ugc-player"
+                class="h-full w-full object-contain bg-black"
+                controls
+                playsinline
+                preload="metadata"
+                poster="assets/images/founder-ugc-poster.jpg"
+              ></video>
+            </div>
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="rounded-full border border-gold-500/40 bg-gold-500/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-gold-300">Founder UGC Intro Pitch</span>
+                  <span class="font-mono text-xs text-zinc-400">0:40 • HD</span>
+                </div>
+                <h3 class="mt-3 text-lg font-bold text-white">Hi, I'm Wenny — Practical AI for Business Leaders</h3>
+                <p class="mt-2 text-xs sm:text-sm leading-relaxed text-zinc-400">
+                  A 40-second founder pitch on turning 20+ years of retail &amp; e-commerce leadership into jargon-free, measurable AI systems for SMEs across Southeast Asia.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Video 2: Executive Portfolio & Track Record 2026 -->
+          <div class="glass-card rounded-3xl overflow-hidden border border-gold-500/35 gold-border-glow flex flex-col">
+            <div class="relative aspect-video bg-black">
+              <video
+                id="founder-portfolio-player"
+                class="h-full w-full object-contain bg-black"
+                controls
+                playsinline
+                preload="metadata"
+                poster="assets/images/founder-portfolio-poster.jpg"
+              ></video>
+            </div>
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="rounded-full border border-gold-500/40 bg-gold-500/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-gold-300">Portfolio Presentation 2026</span>
+                  <span class="font-mono text-xs text-zinc-400">0:45 • HD</span>
+                </div>
+                <h3 class="mt-3 text-lg font-bold text-white">Wenny Yuniar — Track Record &amp; Speaking Reel</h3>
+                <p class="mt-2 text-xs sm:text-sm leading-relaxed text-zinc-400">
+                  Visual walkthrough of career milestones, global clients, corporate AI workshops (Henan Poetih Rai, HK Academy, Rumah BUMN), and international speaking engagements.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bio Section -->
+    <section id="founder-bio" class="py-16 sm:py-20 border-b border-white/10 bg-charcoal/50">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-gold-400">About</p>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+          Bridging business <span class="text-gold-400">and AI.</span>
+        </h2>
+        <div class="mt-8 grid gap-6 md:grid-cols-2 text-sm sm:text-base leading-relaxed text-zinc-300">
+          <div class="glass-card rounded-2xl p-6 border border-white/10">
+            I'm Wenny — founder of Digital Geekz, an AI business strategist and trainer for non-tech people. With over two decades across retail, e-commerce and digital tech leadership, I translate AI from buzzword to a practical tool that grows real businesses.
+          </div>
+          <div class="glass-card rounded-2xl p-6 border border-white/10">
+            I speak and write on AI &amp; leadership, mentor SME communities, and partner with founders to turn AI into competitive advantage — without the jargon. Also a proud founder of Olga Cat Mansion, because everyone needs a side of soft.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Career Path -->
+    <section id="founder-career" class="py-16 sm:py-20 border-b border-white/10">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-gold-400">Career Path</p>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+          24 years across <span class="text-gold-400">tech, e-commerce &amp; retail.</span>
+        </h2>
+        <div id="founder-career-grid" class="mt-10 grid gap-5 md:grid-cols-2"></div>
+      </div>
+    </section>
+
+    <!-- Highlights -->
+    <section id="founder-highlights" class="py-16 sm:py-20 border-b border-white/10 bg-charcoal/50">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-gold-400">Highlights</p>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+          Stages, mics, <span class="text-gold-400">moments.</span>
+        </h2>
+        <div id="founder-highlights-list" class="mt-10 grid gap-4 md:grid-cols-2"></div>
+      </div>
+    </section>
+
+    <!-- Certifications & Global Clients -->
+    <section id="founder-certifications" class="py-16 sm:py-20 border-b border-white/10">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-14">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.22em] text-gold-400">Certifications</p>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+            Credentials in <span class="text-gold-400">AI.</span>
+          </h2>
+          <div class="mt-8 grid gap-5 md:grid-cols-2">
+            <div class="glass-card rounded-2xl p-6 border border-gold-500/30">
+              <div class="flex items-center justify-between text-xs text-gold-300 font-semibold uppercase tracking-wider">
+                <span>Superhuman AI Academy</span>
+                <span>May 2025</span>
+              </div>
+              <h3 class="mt-3 text-lg font-bold text-white">AI Workplace Proficiency Certification</h3>
+              <p class="mt-2 text-xs font-mono text-zinc-400">CREDENTIAL ID · 4T7BXAPAE7</p>
+            </div>
+            <div class="glass-card rounded-2xl p-6 border border-gold-500/30">
+              <div class="flex items-center justify-between text-xs text-gold-300 font-semibold uppercase tracking-wider">
+                <span>Anthropic</span>
+                <span>2025</span>
+              </div>
+              <h3 class="mt-3 text-lg font-bold text-white">AI Fluency for Educators</h3>
+              <p class="mt-2 text-xs text-zinc-400">Practical AI literacy &amp; curriculum leadership for non-technical learners.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="founder-clients">
+          <p class="text-xs font-bold uppercase tracking-[0.22em] text-gold-400">Trusted By</p>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            Global clients &amp; <span class="text-gold-400">partners.</span>
+          </h2>
+          <div class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            <div class="glass-card rounded-2xl p-5 border border-white/10 text-center">
+              <div class="text-[10px] font-mono text-gold-400">01</div>
+              <div class="mt-1 text-base font-bold text-white">loyalytics.ai</div>
+            </div>
+            <div class="glass-card rounded-2xl p-5 border border-white/10 text-center">
+              <div class="text-[10px] font-mono text-gold-400">02</div>
+              <div class="mt-1 text-base font-bold text-white">MAIDITNEW</div>
+            </div>
+            <div class="glass-card rounded-2xl p-5 border border-white/10 text-center">
+              <div class="text-[10px] font-mono text-gold-400">03</div>
+              <div class="mt-1 text-base font-bold text-white">mia</div>
+            </div>
+            <div class="glass-card rounded-2xl p-5 border border-white/10 text-center">
+              <div class="text-[10px] font-mono text-gold-400">04</div>
+              <div class="mt-1 text-base font-bold text-white">Akribis</div>
+              <div class="text-[11px] text-zinc-400">Where precision matters</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Founder Contact -->
+    <section id="founder-contact" class="py-16 sm:py-20 bg-charcoal/60">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center">
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-gold-400">Contact</p>
+        <h2 class="mt-2 text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+          Let's build your <span class="text-gold-400">AI edge.</span>
+        </h2>
+        <div class="mt-8 grid gap-4 sm:grid-cols-2 max-w-2xl mx-auto">
+          <a href="https://wa.me/628129419039?text=Halo%20Wenny%2C%20saya%20melihat%20profil%20About%20The%20Founder%20di%20Digital%20Geekz%20dan%20ingin%20berdiskusi." target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-6 border border-gold-500/35 hover:border-gold-400 transition flex items-center justify-between text-left">
+            <div>
+              <div class="text-xs uppercase tracking-wider text-zinc-400">WhatsApp</div>
+              <div class="mt-1 text-base font-bold text-white">+62 812 9419 039</div>
+            </div>
+            <i data-lucide="arrow-right" class="h-5 w-5 text-gold-400"></i>
+          </a>
+          <a href="mailto:wenny17@gmail.com" class="glass-card rounded-2xl p-6 border border-white/15 hover:border-gold-400/50 transition flex items-center justify-between text-left">
+            <div>
+              <div class="text-xs uppercase tracking-wider text-zinc-400">Email</div>
+              <div class="mt-1 text-base font-bold text-white">wenny17@gmail.com</div>
+            </div>
+            <i data-lucide="arrow-right" class="h-5 w-5 text-gold-400"></i>
+          </a>
+        </div>
+        <div class="mt-8">
+          <button type="button" data-route="creative-studio" class="inline-flex items-center gap-2 rounded-full border border-gold-500/40 bg-gold-500/10 px-6 py-2.5 text-xs font-semibold text-gold-300 hover:bg-gold-500/20 transition">
+            <i data-lucide="clapperboard" class="h-4 w-4"></i>
+            <span>Explore DG Creative Studio</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- UNIFIED FOOTER -->
+  <footer class="border-t border-white/10 bg-charcoal/85 py-12">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-10 md:grid-cols-3">
+        <div>
+          <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-full border border-gold-500/60 bg-gold-500/10 text-gold-400 font-bold text-sm">DG</div>
+            <div class="text-sm font-extrabold tracking-[0.14em] text-white">DIGITAL <span class="text-gold-400">GEEKZ</span></div>
+          </div>
+          <p class="mt-3 text-xs leading-relaxed text-zinc-400 max-w-xs">
+            AI Business Consultancy &amp; Training Agency for SMEs and Enterprise — now featuring DG Creative Studio.
+          </p>
+          <div class="mt-4 flex items-center gap-2.5">
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-zinc-300 hover:border-gold-400/50 hover:text-gold-300 transition">
+              <i data-lucide="linkedin" class="h-4 w-4"></i>
+            </a>
+            <a href="https://wa.me/628129419039" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-zinc-300 hover:border-gold-400/50 hover:text-gold-300 transition">
+              <i data-lucide="message-circle" class="h-4 w-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-gold-400">Services</h4>
+          <ul class="mt-3 space-y-2 text-xs text-zinc-300">
+            <li><button type="button" data-route="home" data-scroll="services" class="hover:text-gold-300 transition">AI Business Consultation</button></li>
+            <li><button type="button" data-route="home" data-scroll="services" class="hover:text-gold-300 transition">AI Training</button></li>
+            <li><button type="button" data-route="home" data-scroll="services" class="hover:text-gold-300 transition">AI Automation</button></li>
+            <li><button type="button" data-route="home" data-scroll="services" class="hover:text-gold-300 transition">AI Agents</button></li>
+            <li><button type="button" data-route="home" data-scroll="services" class="hover:text-gold-300 transition">Digital Transformation</button></li>
+            <li><button type="button" data-route="creative-studio" class="font-semibold text-gold-300 hover:text-gold-200 transition">DG Creative Studio (New)</button></li>
+            <li><button type="button" data-route="about-founder" class="hover:text-gold-300 transition">About The Founder</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-gold-400">Get In Touch</h4>
+          <p class="mt-3 text-sm font-semibold text-white">+62-812-9419-039</p>
+          <p class="mt-1 text-xs text-zinc-400">Indonesia • Remote worldwide</p>
+          <a href="https://wa.me/628129419039?text=Halo%20Digital%20Geekz%2C%20saya%20ingin%20Book%20Consultation." target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-2 rounded-full bg-gold-500 px-5 py-2.5 text-xs font-bold text-obsidian hover:bg-gold-400 transition">
+            <i data-lucide="calendar" class="h-3.5 w-3.5"></i>
+            <span>Book Consultation</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-zinc-500">
+        <div>© 2026 Digital Geekz AI Consultancy &amp; Training</div>
+        <div>20+ Years &nbsp;•&nbsp; SME Specialist &nbsp;•&nbsp; AI for Non-Techies</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- UPGRADED VIDEO MODAL (Real Playable HTML5 <video> + Storyboard Fallback) -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="relative w-full max-w-4xl overflow-hidden rounded-3xl border border-white/15 bg-charcoal shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 px-5 py-4">
+        <div>
+          <span id="modal-category" class="text-[11px] font-semibold uppercase tracking-wider text-gold-400"></span>
+          <h3 id="modal-title" class="text-base font-semibold text-white"></h3>
+        </div>
+        <button id="close-modal-btn" type="button" aria-label="Tutup preview" class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-zinc-200 hover:bg-white/20">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+
+      <!-- Native HTML5 Video Container (shown when item has real videoSrc) -->
+      <div id="modal-real-video-wrap" class="hidden relative aspect-video bg-black">
+        <video id="modal-video-player" class="h-full w-full object-contain bg-black" controls playsinline></video>
+      </div>
+
+      <!-- Storyboard Preview Fallback (shown when item has no MP4 uploaded yet) -->
+      <div id="modal-storyboard-wrap" class="relative aspect-video bg-obsidian overflow-hidden">
+        <img id="modal-image" src="" alt="Portfolio preview" class="h-full w-full object-cover transition-transform duration-700" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
+        <div class="absolute inset-0 flex items-center justify-center">
+          <button id="modal-play-toggle" type="button" aria-label="Putar atau jeda preview" class="flex h-16 w-16 items-center justify-center rounded-full bg-gold-500/95 text-obsidian shadow-xl hover:scale-105 transition">
+            <i id="modal-play-icon" data-lucide="play" class="h-7 w-7 fill-current ml-0.5"></i>
+          </button>
+        </div>
+        <div class="absolute bottom-0 inset-x-0 p-4 space-y-2">
+          <div class="flex items-center justify-between text-xs text-zinc-200">
+            <span id="modal-scene-caption" class="font-medium text-gold-300">Scene 1: Hook Visual</span>
+            <span id="modal-time-display" class="font-mono text-zinc-300">00:00 / 00:30</span>
+          </div>
+          <div class="h-1.5 w-full overflow-hidden rounded-full bg-white/20">
+            <div id="modal-progress-bar" class="h-full w-0 bg-gold-400 transition-all duration-200"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <p id="modal-desc" class="text-sm text-zinc-300"></p>
+          <p id="modal-specs" class="text-xs text-zinc-400"></p>
+        </div>
+        <button id="modal-order-style-btn" type="button" class="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-gold-500 px-5 py-2.5 text-xs font-semibold text-obsidian hover:bg-gold-400 transition">
+          <span>Pesan Gaya Video Ini</span>
+          <i data-lucide="arrow-right" class="h-4 w-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 24/7 AI CHAT ASSISTANT MODAL -->
+  <div id="ai-chat-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Digital Geekz AI Assistant">
+    <div class="w-full max-w-lg overflow-hidden rounded-3xl border border-gold-500/35 bg-charcoal shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 px-5 py-4">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-8 w-8 items-center justify-center rounded-full bg-gold-500 text-obsidian">
+            <i data-lucide="bot" class="h-4 w-4"></i>
+          </div>
+          <div>
+            <div class="text-sm font-bold text-white">Digital Geekz AI Agent</div>
+            <div class="text-[11px] text-emerald-400">Online 24/7 • Instant Answers</div>
+          </div>
+        </div>
+        <button id="close-ai-chat-btn" type="button" aria-label="Close AI Chat" class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-zinc-200 hover:bg-white/20">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+      <div id="ai-chat-messages" class="h-72 overflow-y-auto p-4 space-y-3 text-xs">
+        <div class="rounded-2xl rounded-tl-none bg-surface p-3.5 text-zinc-200 border border-white/10">
+          Hi! I'm the Digital Geekz AI Assistant. Ask me about our AI Consultancy, SME Workshops, or the new <strong>DG Creative Studio</strong> video packages!
+        </div>
+      </div>
+      <div class="border-t border-white/10 px-4 py-2.5 flex flex-wrap gap-1.5 bg-obsidian/50">
+        <button type="button" data-ai-q="How much are DG Creative Studio videos?" class="ai-quick-btn rounded-full border border-gold-500/30 bg-gold-500/10 px-3 py-1 text-[11px] text-gold-300 hover:bg-gold-500/20">Creative Studio Pricing</button>
+        <button type="button" data-ai-q="How do I book a Free Consultation?" class="ai-quick-btn rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] text-zinc-300 hover:border-gold-400/40">Free Consultation</button>
+        <button type="button" data-ai-q="What AI services do you offer for SMEs?" class="ai-quick-btn rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] text-zinc-300 hover:border-gold-400/40">SME AI Services</button>
+      </div>
+      <form id="ai-chat-form" class="flex items-center gap-2 border-t border-white/10 p-3 bg-charcoal">
+        <input id="ai-chat-input" type="text" placeholder="Type your question..." class="flex-1 rounded-xl border border-white/15 bg-obsidian px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:border-gold-400 focus:outline-none" />
+        <button type="submit" class="rounded-xl bg-gold-500 px-4 py-2 text-xs font-bold text-obsidian hover:bg-gold-400 transition">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 rounded-xl border border-gold-500/40 bg-charcoal px-4 py-3 text-xs font-medium text-white shadow-2xl">
+    <i data-lucide="check-circle-2" class="h-4 w-4 text-gold-400 shrink-0"></i>
+    <span id="toast-message">Paket berhasil dipilih</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA: CREATIVE STUDIO PACKAGES, ADD-ONS, PLAYABLE VIDEO PORTFOLIO & FAQS
+    // =========================================================================
+    const PACKAGES = {
+      ugc: {
+        label: 'AI UGC',
+        items: [
+          {
+            id: 'ugc-starter',
+            name: 'UGC Starter',
+            price: 250000,
+            duration: '15–20 detik',
+            summary: '1 AI talent • 2–3 scenes • 1x revisi',
+            recommended: false,
+            features: [
+              '1 AI talent natural & ekspresif',
+              '2–3 visual scenes fokus produk',
+              'Script singkat siap tayang',
+              'Format vertikal 9:16 (TikTok / Reels)',
+              '1x revisi minor'
+            ]
+          },
+          {
+            id: 'ugc-growth',
+            name: 'UGC Growth',
+            price: 450000,
+            duration: '30–45 detik',
+            summary: 'Custom script • 4–6 scenes • 2x revisi',
+            recommended: true,
+            features: [
+              'Custom script & hook berkonversi tinggi',
+              '4–6 scenes dinamis + B-roll produk',
+              '1 AI talent + voiceover jernih & subtitle',
+              'Background music bebas royalti',
+              '2x revisi sesuai brief'
+            ]
+          },
+          {
+            id: 'ugc-pro',
+            name: 'UGC Pro',
+            price: 750000,
+            duration: '45–60 detik',
+            summary: 'Maks. 2 talent • 6–8 scenes • 2x revisi',
+            recommended: false,
+            features: [
+              'Maksimal 2 AI talent (dialog / testimoni ganda)',
+              '6–8 scenes storytelling mendalam',
+              '2 opsi opening hook untuk A/B testing',
+              'Subtitle stylish & sound effect komersial',
+              '2x revisi prioritas'
+            ]
+          }
+        ]
+      },
+      ads: {
+        label: 'Video Ads',
+        items: [
+          {
+            id: 'ads-spark',
+            name: 'Ads Spark',
+            price: 650000,
+            duration: '15–20 detik',
+            summary: '3–4 cinematic scenes • Hook variasi • 1x revisi',
+            recommended: false,
+            features: [
+              '3–4 adegan visual produk bergaya komersial',
+              'Copywriting fokus klik & CTA tajam',
+              'Motion text & highlight promo',
+              'Format 9:16 atau 1:1 untuk Meta/TikTok Ads',
+              '1x revisi'
+            ]
+          },
+          {
+            id: 'ads-performance',
+            name: 'Ads Performance',
+            price: 1250000,
+            duration: '30–45 detik',
+            summary: 'Storyboard • 6–8 cinematic scenes • 2x revisi',
+            recommended: true,
+            features: [
+              'Konsep kreatif, storyboard & script lengkap',
+              '6–8 scenes visual high-impact sekelas TVC',
+              'Voiceover profesional + sound design & SFX',
+              'Optimasi 3 detik pertama (thumb-stopper)',
+              '2x revisi'
+            ]
+          },
+          {
+            id: 'ads-commercial',
+            name: 'Ads Commercial',
+            price: 2200000,
+            duration: '45–60 detik',
+            summary: 'Full TVC concept • 8–12 scenes • 3x revisi',
+            recommended: false,
+            features: [
+              'Produksi iklan flagship skala brand besar',
+              '8–12 scenes sinematik + efek visual dinamis',
+              'Termasuk 2 rasio tayang (9:16 & 16:9)',
+              'Music scoring & color grading eksklusif',
+              '3x revisi'
+            ]
+          }
+        ]
+      },
+      movie: {
+        label: 'Short Movie',
+        items: [
+          {
+            id: 'movie-vignette',
+            name: 'Brand Vignette',
+            price: 1750000,
+            duration: '60–90 detik',
+            summary: 'Storytelling visual • 10–12 scenes • 2x revisi',
+            recommended: false,
+            features: [
+              'Naskah cerita emosional sesuai nilai brand',
+              '10–12 scenes sinematik widescreen',
+              'Narasi & music scoring atmosferik',
+              'Ideal untuk launching & company profile',
+              '2x revisi'
+            ]
+          },
+          {
+            id: 'movie-signature',
+            name: 'Signature Brand Film',
+            price: 3500000,
+            duration: '2–3 menit',
+            summary: 'Full narrative • Multi-karakter • 3x revisi',
+            recommended: true,
+            features: [
+              'Full screenplay & art direction eksklusif',
+              'Multi-karakter AI konsisten antar adegan',
+              'Sound design sinematik & subtitle ID/EN',
+              'Bonus 1 cutdown teaser 30 detik untuk Reels',
+              '3x revisi'
+            ]
+          },
+          {
+            id: 'movie-series',
+            name: 'Campaign Mini-Series',
+            price: 6500000,
+            duration: '3 Episode x 60 detik',
+            summary: 'Alur bersambung • 3 teaser • 3x revisi',
+            recommended: false,
+            features: [
+              '3 episode cerita bersambung untuk campaign',
+              'Bonus 3 teaser vertikal siap boost iklan',
+              'Dedicated creative direction penuh',
+              'Priority delivery & dukungan distribusi',
+              '3x revisi per episode'
+            ]
+          }
+        ]
+      },
+      retainer: {
+        label: 'Bulanan',
+        items: [
+          {
+            id: 'retainer-starter',
+            name: 'Starter Retainer',
+            price: 1800000,
+            duration: '4 Video / Bulan',
+            summary: 'Mix AI UGC / Ads • Riset hook • 1x revisi/video',
+            recommended: false,
+            features: [
+              '4 video siap tayang per bulan (1/minggu)',
+              'Riset hook & ide konten bulanan',
+              'Konsistensi AI talent & gaya visual brand',
+              '1x revisi per video'
+            ]
+          },
+          {
+            id: 'retainer-growth',
+            name: 'Growth Retainer',
+            price: 3200000,
+            duration: '8 Video / Bulan',
+            summary: 'Mix UGC + Video Ads • Hemat 15% • 2x revisi',
+            recommended: true,
+            features: [
+              '8 video mix (AI UGC + Video Ads) per bulan',
+              'Content calendar & copywriting lengkap',
+              'Hemat 15% dibanding pemesanan satuan',
+              '2x revisi per video + laporan ide bulanan'
+            ]
+          },
+          {
+            id: 'retainer-scale',
+            name: 'Scale-Up Partner',
+            price: 5800000,
+            duration: '16 Video + 1 Film',
+            summary: 'Full funnel content • Hemat 22% • Priority',
+            recommended: false,
+            features: [
+              '16 video iklan/UGC + 1 Short Brand Film',
+              'Hemat 22% dengan antrean prioritas',
+              'A/B testing hook untuk performa iklan',
+              'Dedicated creative director support'
+            ]
+          }
+        ]
+      }
+    };
+
+    const ADDONS = [
+      { id: 'express', name: 'Express Delivery (24–48 Jam)', price: 150000, desc: 'Prioritas antrean produksi untuk kebutuhan campaign mendesak.' },
+      { id: 'multiratio', name: 'Extra Rasio (16:9 + 9:16 + 1:1)', price: 100000, desc: 'Adaptasi komposisi rapi untuk Reels, YouTube, dan Feed sekaligus.' },
+      { id: 'voiceover', name: 'Voiceover Profesional (ID / EN)', price: 125000, desc: 'Narasi studio dengan intonasi persuasif sesuai karakter brand.' },
+      { id: 'bilingual', name: 'Subtitle Bilingual (ID + EN)', price: 75000, desc: 'Teks terjemahan rapi untuk menjangkau audiens lokal & internasional.' },
+      { id: 'abhook', name: 'A/B Testing Hook (2 Variasi)', price: 150000, desc: 'Dua versi 3 detik pembuka berbeda untuk menguji CTR iklan terbaik.' },
+      { id: 'revision', name: 'Tambahan Revisi Mayor', price: 100000, desc: 'Kuota revisi tambahan di luar batas paket jika ada perubahan konsep.' }
+    ];
+
+    // Add additional client MP4 videos here by setting `videoSrc: 'assets/videos/your-video.mp4'`
+    const PORTFOLIO = [
+      {
+        id: 'port-molle',
+        category: 'ads',
+        categoryLabel: 'Video Ads',
+        packageId: 'ads-performance',
+        title: 'MOLLÉ — Luxury Personal Care Video Ad',
+        duration: '10 detik',
+        durationSec: 10,
+        format: '16:9 Full HD • Meta & TikTok Ads',
+        image: 'assets/images/molle-poster.jpg',
+        videoSrc: 'assets/videos/molle-video-ads.mp4',
+        desc: 'Contoh video iklan komersial AI dengan pencahayaan studio premium, gerak kamera sinematik, dan pacing tajam untuk brand personal care & beauty.',
+        scenes: [
+          '00:00–00:03 • Opening luxury product reveal',
+          '00:04–00:07 • Cinematic lighting & texture showcase',
+          '00:08–00:10 • Brand signature closing frame'
+        ]
+      },
+      {
+        id: 'port-ads',
+        category: 'ads',
+        categoryLabel: 'Video Ads',
+        packageId: 'ads-performance',
+        title: 'Kopi Aruna — High-Speed Commercial Ad',
+        duration: '25 detik',
+        durationSec: 25,
+        format: '16:9 Full HD • Meta & TikTok Ads',
+        image: 'assets/images/kopi-aruna-poster.jpg',
+        videoSrc: 'assets/videos/kopi-aruna-video-ads.mp4',
+        desc: 'Iklan produk F&B bergaya high-speed commercial splash dengan narasi Bahasa Indonesia, macro coffee bean crack, iced latte splash, dan almond croissant.',
+        scenes: [
+          '00:00–00:06 • Macro coffee bean crack & golden aroma burst',
+          '00:07–00:13 • High-speed iced latte & creamy milk splash',
+          '00:14–00:19 • Flaky chocolate almond croissant pairing',
+          '00:20–00:25 • Kopi Aruna end-card & CTA pesan sekarang'
+        ]
+      },
+      {
+        id: 'port-ugc',
+        category: 'ugc',
+        categoryLabel: 'AI UGC',
+        packageId: 'ugc-growth',
+        title: 'GlowBotanica — Serum Review UGC',
+        duration: '35 detik',
+        durationSec: 35,
+        format: '9:16 TikTok & Reels',
+        image: 'assets/images/port-ugc.jpg',
+        videoSrc: null,
+        desc: 'Video testimoni natural menggunakan AI talent dengan pencahayaan studio hangat untuk mendongkrak trust produk skincare lokal.',
+        scenes: [
+          '00:00–00:06 • Hook: "Kulit kusam padahal sudah rajin skincare?"',
+          '00:07–00:18 • Demo tekstur serum & manfaat bahan aktif',
+          '00:19–00:28 • Visual hasil pemakaian & social proof',
+          '00:29–00:35 • Call-to-Action promo keranjang kuning'
+        ]
+      },
+      {
+        id: 'port-movie',
+        category: 'movie',
+        categoryLabel: 'Short Movie',
+        packageId: 'movie-signature',
+        title: 'Senja di Jakarta — Brand Storytelling Film',
+        duration: '90 detik',
+        durationSec: 90,
+        format: '16:9 YouTube & Campaign',
+        image: 'assets/images/port-movie.jpg',
+        videoSrc: null,
+        desc: 'Film pendek sinematik berlatar sudut kota Jakarta saat senja, mengangkat cerita kedekatan pelanggan dan kehangatan ruang komunal brand.',
+        scenes: [
+          '00:00–00:20 • Establishing shot kota Jakarta di jam pulang kerja',
+          '00:21–00:50 • Narasi emosional pertemuan di ruang kafe hangat',
+          '00:51–01:15 • Integrasi produk secara halus dalam cerita',
+          '01:16–01:30 • Tagline brand & kredit akhir sinematik'
+        ]
+      }
+    ];
+
+    const FAQS = [
+      {
+        q: 'Apakah saya perlu mengirim produk fisik ke studio?',
+        a: 'Tidak wajib. Anda cukup mengirimkan foto produk yang jelas dari beberapa sudut (bahkan foto HP dengan pencahayaan terang sudah cukup). Tim kami akan mengintegrasikan produk Anda secara realistis ke dalam visual AI.'
+      },
+      {
+        q: 'Berapa lama waktu pengerjaan satu video?',
+        a: 'Rata-rata 3–5 hari kerja setelah brief dan script disetujui. Jika Anda membutuhkan materi lebih cepat untuk mengejar tanggal campaign, tersedia add-on Express Delivery 24–48 jam.'
+      },
+      {
+        q: 'Apakah video hasil DG Creative Studio aman untuk Meta Ads & TikTok Ads?',
+        a: 'Ya, seluruh aset visual, voiceover, dan musik latar dirancang aman untuk penggunaan komersial (organik maupun iklan berbayar di Meta Ads, TikTok Ads, Shopee, dan YouTube).'
+      },
+      {
+        q: 'Bagaimana sistem pembayaran dan mekanisme revisinya?',
+        a: 'Pembayaran dilakukan bertahap: DP 50% setelah konsep/script disetujui, dan pelunasan 50% sebelum pengiriman file final HD tanpa watermark. Revisi mencakup penyesuaian teks, pacing, voiceover, atau detail visual sesuai kuota paket.'
+      },
+      {
+        q: 'Bisakah saya request gaya AI talent yang sesuai target market brand saya?',
+        a: 'Tentu bisa. Anda dapat menentukan rentang usia, gaya busana, suasana ruangan, hingga tone bicara (santai, profesional, elegan, atau energik) agar selaras dengan persona pembeli Anda.'
+      }
+    ];
+
+    const state = {
+      activeRoute: 'home',
+      activeCategory: 'ugc',
+      selectedPackageId: 'ugc-growth',
+      selectedAddonIds: new Set(),
+      promoActive: false,
+      portfolioFilter: 'all',
+      activeFeaturedVideoId: 'port-molle',
+      activeModalItem: null,
+      modalPlaying: false,
+      modalProgress: 0,
+      modalTimer: null
+    };
+
+    const WA_NUMBER = '628129419039';
+
+    function formatIDR(num) {
+      return 'Rp' + Number(num || 0).toLocaleString('id-ID');
+    }
+
+    function findPackageById(id) {
+      for (const [catKey, cat] of Object.entries(PACKAGES)) {
+        const found = cat.items.find((item) => item.id === id);
+        if (found) return { ...found, categoryKey: catKey, categoryLabel: cat.label };
+      }
+      return { ...PACKAGES.ugc.items[1], categoryKey: 'ugc', categoryLabel: 'AI UGC' };
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__toastTimeout);
+      window.__toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    // =========================================================================
+    // HASH ROUTING & VIEW SWITCHING (Home <-> Dedicated Creative Studio Page)
+    // =========================================================================
+    const FOUNDER_CAREER = [
+      { num: '01', role: 'Founder — Digital Geekz', meta: 'AI Business Strategist & Trainer', desc: 'AI training and strategy for non-tech leaders and SMEs. Active speaker and writer on AI & leadership on LinkedIn and Medium.' },
+      { num: '02', role: 'Founder — Olga Cat Mansion', meta: 'Cat Hotel & Care Service', desc: 'An exclusive boarding and care service for cats.' },
+      { num: '03', role: 'Managing Partner — Mil & Bay', meta: 'May 2024 – 2025 · Jakarta', desc: 'Furniture and home décor business.' },
+      { num: '04', role: 'Head of Commercial — Igloo Insurtech', meta: 'Nov 2022 – Feb 2023 · Insurtech', desc: 'Led commercial, partnerships and digital insurance product strategy across Southeast Asia. Boosted lead generation by 20% and grew customer base by 25%, blueprinting new digital insurance products that drove 20% online acquisition growth.' },
+      { num: '05', role: 'Head of Sales & E-commerce — SehatQ', meta: 'Nov 2020 – Sep 2022 · Healthtech', desc: 'Scaled B2C and B2B sales for a leading Indonesian healthtech platform. Exceeded targets by 105%, drove 30% growth in GMV and revenue, and led a 45-person team — pairing digital product thinking with category leadership.' },
+      { num: '06', role: 'VP Home Living — Blibli.com', meta: 'Aug 2014 – Oct 2020 · E-commerce leadership', desc: 'Led the Home Living category and six other categories at one of Indonesia’s largest e-commerce platforms. Grew the category 6x and pioneered prop-tech and FMCG expansions.' },
+      { num: '07', role: 'Department Head — Informa Furniture', meta: 'Former · Retail', desc: 'Category and merchandising leadership in modern furniture retail.' },
+      { num: '08', role: 'Sourcing Agent — William E. Connor & Li & Fung', meta: 'Former · Global sourcing', desc: 'Sourcing across global supply chains for international retailers.' }
+    ];
+
+    const FOUNDER_HIGHLIGHTS = [
+      { year: '2026', title: 'AI for Relationship Manager — PT. Henan Poetih Rai (Tamara Group)', desc: 'AI for Productivity training session for relationship managers.' },
+      { year: '2025', title: 'AI Training for HK Academy — PT. Hutama Karya Tbk.', desc: 'AI training session for HK Academy at PT. Hutama Karya Tbk.' },
+      { year: '2025', title: 'AI Guest Speaker — Webinar HIMKI', desc: 'Strategi Pengusaha Untuk Menang Pasar di Era AI. Furniture & craft in the AI era.' },
+      { year: '2025', title: 'Moderator — AI Agent 101', desc: 'PT. Futurescale Digital Indonesia webinar on AI agents for modern businesses.' },
+      { year: '2025', title: 'Literasi Digital, AI Untuk Bisnis Berkelanjutan — Rumah BUMN Jakarta', desc: 'AI training program for Rumah BUMN Jakarta by Asuransi Jasa Raharja, focused on digital literacy and sustainable business with AI.' },
+      { year: '2019', title: 'PressCon Homedec Exhibition', desc: 'Press conference with HDII – JDC representing Blibli.com Home & Living.' },
+      { year: '2018', title: 'Guest Speaker — Hospitality Exhibition', desc: 'JIExpo Kemayoran. Talk on adaptive capability in the hospitality industry.' }
+    ];
+
+    function renderFounderPage() {
+      const careerGrid = document.getElementById('founder-career-grid');
+      if (careerGrid) {
+        careerGrid.innerHTML = FOUNDER_CAREER.map((c) => `
+          <div class="glass-card rounded-2xl p-6 border border-white/10 hover:border-gold-500/35 transition">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-mono font-bold text-gold-400">${c.num}</span>
+              <span class="text-[11px] font-medium text-zinc-400">${c.meta}</span>
+            </div>
+            <h3 class="mt-2.5 text-base font-bold text-white">${c.role}</h3>
+            <p class="mt-2 text-xs leading-relaxed text-zinc-300">${c.desc}</p>
+          </div>
+        `).join('');
+      }
+
+      const hlList = document.getElementById('founder-highlights-list');
+      if (hlList) {
+        hlList.innerHTML = FOUNDER_HIGHLIGHTS.map((h) => `
+          <div class="glass-card rounded-2xl p-5 border border-white/10 flex items-start gap-4">
+            <span class="shrink-0 rounded-lg border border-gold-500/35 bg-gold-500/10 px-2.5 py-1 text-xs font-mono font-bold text-gold-300">${h.year}</span>
+            <div>
+              <h3 class="text-sm font-bold text-white">${h.title}</h3>
+              <p class="mt-1 text-xs leading-relaxed text-zinc-400">${h.desc}</p>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    // Convert base64 data:video/mp4 URIs into Blob Object URLs for reliable cross-browser playback & seeking
+    const resolvedVideoUrlCache = {};
+    function resolvePlayableVideoUrl(rawSrc) {
+      if (!rawSrc) return null;
+      if (!rawSrc.startsWith('data:video/')) return rawSrc;
+      if (resolvedVideoUrlCache[rawSrc]) return resolvedVideoUrlCache[rawSrc];
+      try {
+        const commaIdx = rawSrc.indexOf(',');
+        const header = rawSrc.slice(0, commaIdx);
+        const mimeMatch = header.match(/data:([^;]+);base64/);
+        const mime = mimeMatch ? mimeMatch[1] : 'video/mp4';
+        const b64 = rawSrc.slice(commaIdx + 1);
+        const binary = atob(b64);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        const blobUrl = URL.createObjectURL(new Blob([bytes], { type: mime }));
+        resolvedVideoUrlCache[rawSrc] = blobUrl;
+        return blobUrl;
+      } catch (e) {
+        return rawSrc;
+      }
+    }
+
+    const FOUNDER_VIDEOS = {
+      ugc: {
+        src: 'assets/videos/wenny-intro-pitch.mp4',
+        poster: 'assets/images/founder-ugc-poster.jpg'
+      },
+      portfolio: {
+        src: 'assets/videos/wenny-portfolio-2026.mp4',
+        poster: 'assets/images/founder-portfolio-poster.jpg'
+      }
+    };
+
+    function initFeaturedVideoPlayer() {
+      const player = document.getElementById('featured-video-player');
+      const first = PORTFOLIO.find((p) => p.id === state.activeFeaturedVideoId) || PORTFOLIO[0];
+      if (player && first && first.videoSrc) {
+        player.poster = first.image;
+        player.src = resolvePlayableVideoUrl(first.videoSrc);
+        player.load();
+      }
+    }
+
+    function initFounderVideoPlayers() {
+      const ugcEl = document.getElementById('founder-ugc-player');
+      const portEl = document.getElementById('founder-portfolio-player');
+      if (ugcEl) {
+        ugcEl.poster = FOUNDER_VIDEOS.ugc.poster;
+        ugcEl.src = resolvePlayableVideoUrl(FOUNDER_VIDEOS.ugc.src);
+        ugcEl.load();
+        ugcEl.addEventListener('play', () => {
+          if (portEl && !portEl.paused) portEl.pause();
+        });
+      }
+      if (portEl) {
+        portEl.poster = FOUNDER_VIDEOS.portfolio.poster;
+        portEl.src = resolvePlayableVideoUrl(FOUNDER_VIDEOS.portfolio.src);
+        portEl.load();
+        portEl.addEventListener('play', () => {
+          if (ugcEl && !ugcEl.paused) ugcEl.pause();
+        });
+      }
+    }
+
+    function navigateTo(route, scrollTargetId, updateHash = true) {
+      const targetRoute = (route === 'creative-studio' || route === 'about-founder') ? route : 'home';
+      state.activeRoute = targetRoute;
+
+      const viewHome = document.getElementById('view-home');
+      const viewCS = document.getElementById('view-creative-studio');
+      const viewFounder = document.getElementById('view-about-founder');
+      const csSubnav = document.getElementById('cs-subnav');
+      const founderSubnav = document.getElementById('founder-subnav');
+      const navSummaryBtn = document.getElementById('nav-summary-btn');
+      const headerCta = document.getElementById('header-primary-cta');
+      const brandSub = document.getElementById('header-brand-sub');
+
+      if (targetRoute !== 'creative-studio') {
+        const fv = document.getElementById('featured-video-player');
+        if (fv && !fv.paused) fv.pause();
+      }
+      if (targetRoute !== 'about-founder') {
+        const fUgc = document.getElementById('founder-ugc-player');
+        const fPort = document.getElementById('founder-portfolio-player');
+        if (fUgc && !fUgc.paused) fUgc.pause();
+        if (fPort && !fPort.paused) fPort.pause();
+      }
+
+      viewHome.classList.add('hidden');
+      viewCS.classList.add('hidden');
+      viewFounder.classList.add('hidden');
+      csSubnav.classList.add('hidden');
+      founderSubnav.classList.add('hidden');
+
+      if (targetRoute === 'creative-studio') {
+        viewCS.classList.remove('hidden');
+        csSubnav.classList.remove('hidden');
+        navSummaryBtn.classList.remove('hidden');
+        navSummaryBtn.classList.add('inline-flex');
+        headerCta.classList.add('hidden');
+        brandSub.textContent = 'DG Creative Studio';
+        if (updateHash && window.location.hash !== '#/creative-studio') {
+          history.replaceState(null, '', '#/creative-studio');
+        }
+      } else if (targetRoute === 'about-founder') {
+        viewFounder.classList.remove('hidden');
+        founderSubnav.classList.remove('hidden');
+        navSummaryBtn.classList.add('hidden');
+        navSummaryBtn.classList.remove('inline-flex');
+        headerCta.classList.remove('hidden');
+        brandSub.textContent = 'About The Founder';
+        if (updateHash && window.location.hash !== '#/about-founder') {
+          history.replaceState(null, '', '#/about-founder');
+        }
+      } else {
+        viewHome.classList.remove('hidden');
+        navSummaryBtn.classList.add('hidden');
+        navSummaryBtn.classList.remove('inline-flex');
+        headerCta.classList.remove('hidden');
+        brandSub.textContent = 'AI Consultancy & Training';
+        if (updateHash && window.location.hash !== '#/') {
+          history.replaceState(null, '', '#/');
+        }
+      }
+
+      if (scrollTargetId) {
+        setTimeout(() => {
+          const el = document.getElementById(scrollTargetId);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }, 60);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // FEATURED INLINE PLAYABLE VIDEO PLAYLIST
+    // =========================================================================
+    function renderFeaturedPlaylist() {
+      const list = document.getElementById('featured-playlist');
+      const liveCount = PORTFOLIO.filter((p) => Boolean(p.videoSrc)).length;
+      const readySlots = PORTFOLIO.length - liveCount;
+      document.getElementById('video-slot-counter').textContent = `${liveCount} Live • ${readySlots} Slots Ready`;
+
+      list.innerHTML = PORTFOLIO.map((item, idx) => {
+        const isLive = Boolean(item.videoSrc);
+        const isActive = state.activeFeaturedVideoId === item.id;
+        return `
+          <button type="button" data-select-featured="${item.id}" class="w-full flex items-center justify-between gap-2.5 rounded-xl border px-3 py-2 text-left transition ${
+            isActive
+              ? 'border-gold-400 bg-gold-500/15 text-white'
+              : 'border-white/10 bg-white/5 text-zinc-300 hover:border-white/25'
+          }">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${
+                isLive ? 'bg-gold-500 text-obsidian' : 'bg-white/10 text-zinc-400'
+              }">
+                ${isLive ? '<i data-lucide="play" class="h-3 w-3 fill-current ml-0.5"></i>' : idx + 1}
+              </span>
+              <div class="truncate">
+                <div class="text-xs font-semibold truncate">${item.title}</div>
+                <div class="text-[10px] text-zinc-400">${item.categoryLabel} • ${item.duration}</div>
+              </div>
+            </div>
+            <span class="shrink-0 rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider ${
+              isLive
+                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30'
+                : 'bg-white/5 text-zinc-400 border border-white/10'
+            }">
+              ${isLive ? 'Live MP4' : 'Ready'}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      list.querySelectorAll('[data-select-featured]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = PORTFOLIO.find((p) => p.id === btn.dataset.selectFeatured);
+          if (!item) return;
+          if (!item.videoSrc) {
+            openVideoModal(item.id);
+            showToast('Storyboard preview — siap diganti file MP4 sample berikutnya');
+            return;
+          }
+          state.activeFeaturedVideoId = item.id;
+          const player = document.getElementById('featured-video-player');
+          player.src = resolvePlayableVideoUrl(item.videoSrc);
+          player.poster = item.image;
+          player.load();
+          document.getElementById('featured-video-title').textContent = item.title;
+          document.getElementById('featured-video-desc').textContent = item.desc;
+          document.getElementById('featured-video-meta').innerHTML = `
+            <span class="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1">Durasi: ${item.duration}</span>
+            <span class="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1">${item.format}</span>
+            <span class="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1">${item.categoryLabel}</span>
+          `;
+          renderFeaturedPlaylist();
+          player.play().catch(() => {});
+        });
+      });
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // CREATIVE STUDIO RENDERERS
+    // =========================================================================
+    function renderPricingCards() {
+      const grid = document.getElementById('pricing-grid');
+      const cat = PACKAGES[state.activeCategory];
+      grid.innerHTML = cat.items.map((pkg) => {
+        const isSelected = state.selectedPackageId === pkg.id;
+        const cardBorder = isSelected
+          ? 'border-gold-400 bg-gold-500/10 gold-border-glow'
+          : pkg.recommended
+            ? 'border-gold-500/45 bg-surface/90'
+            : 'border-white/10 bg-surface/65 hover:border-white/25';
+
+        const badge = pkg.recommended
+          ? `<div class="mb-3 inline-flex items-center gap-1.5 rounded-full bg-gold-500 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-obsidian">
+               <i data-lucide="star" class="h-3 w-3 fill-current"></i>
+               RECOMMENDED PACKAGE
+             </div>`
+          : `<div class="mb-3 h-6"></div>`;
+
+        const btnClass = isSelected
+          ? 'bg-emerald-500 text-obsidian hover:bg-emerald-400'
+          : pkg.recommended
+            ? 'bg-gold-500 text-obsidian hover:bg-gold-400'
+            : 'border border-white/15 bg-white/5 text-white hover:border-gold-400 hover:text-gold-300';
+
+        const btnLabel = isSelected ? 'Paket Terpilih ✓' : 'Pilih paket';
+
+        return `
+          <div class="rounded-3xl border p-6 sm:p-7 flex flex-col justify-between transition ${cardBorder}">
+            <div>
+              ${badge}
+              <h3 class="text-xl font-semibold text-white">${pkg.name}</h3>
+              <div class="mt-3 flex items-baseline gap-2">
+                <span class="font-serif text-3xl sm:text-4xl font-bold text-white">${formatIDR(pkg.price)}</span>
+                ${state.activeCategory === 'retainer' ? '<span class="text-xs text-zinc-400">/bulan</span>' : ''}
+              </div>
+              <div class="mt-2 inline-block rounded-lg bg-white/5 px-2.5 py-1 text-xs font-semibold text-gold-300 border border-white/10">
+                ${pkg.duration}
+              </div>
+              <p class="mt-3 text-xs text-zinc-300">${pkg.summary}</p>
+              <ul class="mt-5 space-y-2.5 border-t border-white/10 pt-5 text-xs text-zinc-300">
+                ${pkg.features.map((f) => `
+                  <li class="flex items-start gap-2.5">
+                    <i data-lucide="check" class="h-4 w-4 text-gold-400 shrink-0 mt-0.5"></i>
+                    <span>${f}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+            <button type="button" data-select-pkg="${pkg.id}" class="mt-7 w-full rounded-xl py-3 text-sm font-semibold transition ${btnClass}">
+              ${btnLabel}
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-select-pkg]').forEach((btn) => {
+        btn.addEventListener('click', () => selectPackage(btn.dataset.selectPkg, true));
+      });
+      lucide.createIcons();
+    }
+
+    function renderAddons() {
+      const grid = document.getElementById('addons-grid');
+      grid.innerHTML = ADDONS.map((addon) => {
+        const active = state.selectedAddonIds.has(addon.id);
+        return `
+          <button type="button" data-addon-id="${addon.id}" class="text-left rounded-2xl border p-5 transition flex flex-col justify-between ${
+            active
+              ? 'border-gold-400 bg-gold-500/12 gold-border-glow'
+              : 'border-white/10 bg-surface/60 hover:border-white/25'
+          }">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="text-sm font-semibold text-white">${addon.name}</h3>
+                <p class="mt-1.5 text-xs leading-relaxed text-zinc-400">${addon.desc}</p>
+              </div>
+              <div class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${
+                active ? 'border-gold-400 bg-gold-500 text-obsidian' : 'border-white/20 text-zinc-500'
+              }">
+                <i data-lucide="${active ? 'check' : 'plus'}" class="h-3.5 w-3.5"></i>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between">
+              <span class="text-sm font-bold text-gold-300">+${formatIDR(addon.price)}</span>
+              <span class="text-[11px] font-medium ${active ? 'text-emerald-400' : 'text-zinc-400'}">
+                ${active ? 'Ditambahkan ke estimasi' : 'Klik untuk tambah'}
+              </span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-addon-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.addonId;
+          if (state.selectedAddonIds.has(id)) {
+            state.selectedAddonIds.delete(id);
+            showToast('Add-on dihapus dari estimasi');
+          } else {
+            state.selectedAddonIds.add(id);
+            showToast('Add-on ditambahkan ke estimasi');
+          }
+          renderAddons();
+          updateSummaryAndPreview();
+        });
+      });
+      lucide.createIcons();
+    }
+
+    function renderPortfolio() {
+      const grid = document.getElementById('portfolio-grid');
+      const items = state.portfolioFilter === 'all'
+        ? PORTFOLIO
+        : PORTFOLIO.filter((p) => p.category === state.portfolioFilter);
+
+      grid.innerHTML = items.map((item) => {
+        const isLive = Boolean(item.videoSrc);
+        return `
+        <div class="glass-card rounded-2xl overflow-hidden group flex flex-col ${isLive ? 'border-gold-500/45' : ''}">
+          <button type="button" data-open-video="${item.id}" class="relative aspect-video w-full overflow-hidden bg-obsidian text-left">
+            <img src="${item.image}" alt="${item.title}" class="h-full w-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+            <span class="absolute top-3 left-3 rounded-full border ${isLive ? 'border-emerald-400/50 bg-emerald-500/20 text-emerald-300' : 'border-gold-500/40 bg-obsidian/80 text-gold-300'} px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider backdrop-blur-sm">
+              ${isLive ? '● Playable MP4' : item.categoryLabel}
+            </span>
+            <span class="absolute top-3 right-3 rounded-full bg-obsidian/80 px-2.5 py-1 text-[10px] font-mono text-zinc-200">
+              ${item.duration}
+            </span>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="flex h-12 w-12 items-center justify-center rounded-full bg-gold-500/90 text-obsidian shadow-lg group-hover:scale-110 transition">
+                <i data-lucide="play" class="h-5 w-5 fill-current ml-0.5"></i>
+              </div>
+            </div>
+          </button>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-sm font-semibold text-white">${item.title}</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-zinc-400">${item.desc}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+              <span class="text-zinc-400 truncate pr-2">${item.format}</span>
+              <button type="button" data-open-video="${item.id}" class="shrink-0 font-medium text-gold-400 hover:text-gold-300">
+                ${isLive ? 'Putar Video →' : 'Storyboard →'}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      }).join('');
+
+      grid.querySelectorAll('[data-open-video]').forEach((btn) => {
+        btn.addEventListener('click', () => openVideoModal(btn.dataset.openVideo));
+      });
+      lucide.createIcons();
+    }
+
+    function renderFaqs() {
+      const container = document.getElementById('faq-list');
+      container.innerHTML = FAQS.map((item, idx) => `
+        <div class="glass-card rounded-2xl overflow-hidden">
+          <button type="button" data-faq-index="${idx}" aria-expanded="${idx === 0 ? 'true' : 'false'}" class="faq-toggle flex w-full items-center justify-between gap-4 px-5 py-4 text-left">
+            <span class="text-sm font-medium text-white">${item.q}</span>
+            <i data-lucide="chevron-down" class="h-4 w-4 text-gold-400 shrink-0 transition-transform ${idx === 0 ? 'rotate-180' : ''}"></i>
+          </button>
+          <div class="faq-body px-5 pb-4 text-xs sm:text-sm leading-relaxed text-zinc-400 ${idx === 0 ? '' : 'hidden'}">
+            ${item.a}
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('.faq-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const body = btn.nextElementSibling;
+          const icon = btn.querySelector('svg');
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
+          body.classList.toggle('hidden');
+          if (icon) icon.classList.toggle('rotate-180');
+        });
+      });
+      lucide.createIcons();
+    }
+
+    function selectPackage(pkgId, scrollToast) {
+      const pkg = findPackageById(pkgId);
+      state.selectedPackageId = pkg.id;
+      state.activeCategory = pkg.categoryKey;
+      updateCategoryTabsUI();
+      renderPricingCards();
+      updateSummaryAndPreview();
+      if (scrollToast) {
+        showToast(`${pkg.name} dipilih (${formatIDR(pkg.price)})`);
+      }
+    }
+
+    function updateCategoryTabsUI() {
+      document.querySelectorAll('.category-tab').forEach((tab) => {
+        if (tab.dataset.category === state.activeCategory) {
+          tab.classList.add('tab-active');
+          tab.classList.remove('tab-inactive');
+        } else {
+          tab.classList.remove('tab-active');
+          tab.classList.add('tab-inactive');
+        }
+      });
+    }
+
+    function getOrderCalculation() {
+      const pkg = findPackageById(state.selectedPackageId);
+      const selectedAddons = ADDONS.filter((a) => state.selectedAddonIds.has(a.id));
+      const addonsTotal = selectedAddons.reduce((sum, a) => sum + a.price, 0);
+      const subtotal = pkg.price + addonsTotal;
+      const discountEligible = state.promoActive && pkg.categoryKey !== 'retainer';
+      const discount = discountEligible ? Math.round(pkg.price * 0.15) : 0;
+      const total = subtotal - discount;
+      return { pkg, selectedAddons, subtotal, discount, discountEligible, total };
+    }
+
+    function buildWhatsAppMessage() {
+      const { pkg, selectedAddons, discount, discountEligible, total } = getOrderCalculation();
+      const name = document.getElementById('client-name').value.trim() || '[Nama Anda]';
+      const brand = document.getElementById('brand-name').value.trim() || '[Nama Brand]';
+      const niche = document.getElementById('business-niche').value;
+      const platform = document.getElementById('target-platform').value;
+      const notes = document.getElementById('brief-notes').value.trim();
+
+      const addonLines = selectedAddons.length
+        ? selectedAddons.map((a) => `  - ${a.name} (+${formatIDR(a.price)})`).join('\n')
+        : '  - Tidak ada';
+
+      let msg = `Halo DG Creative Studio (Digital Geekz),\n`;
+      msg += `Saya ${name} dari brand *${brand}* ingin konsultasi & pesan paket video:\n\n`;
+      msg += `*Kategori:* ${pkg.categoryLabel}\n`;
+      msg += `*Paket:* ${pkg.name} (${pkg.duration}) — ${formatIDR(pkg.price)}\n`;
+      msg += `*Add-ons:*\n${addonLines}\n`;
+      if (discountEligible) {
+        msg += `*Promo UMKM (UMKM15):* -${formatIDR(discount)}\n`;
+      }
+      msg += `*Estimasi Total:* ${formatIDR(total)}\n\n`;
+      msg += `*Detail Bisnis:*\n`;
+      msg += `- Bidang: ${niche}\n`;
+      msg += `- Target Tayang: ${platform}\n`;
+      if (notes) {
+        msg += `- Catatan: ${notes}\n`;
+      }
+      msg += `\nMohon info slot produksi terdekat ya. Terima kasih!`;
+      return msg;
+    }
+
+    function updateSummaryAndPreview() {
+      const { pkg, selectedAddons, subtotal, discount, discountEligible, total } = getOrderCalculation();
+
+      document.getElementById('nav-total-price').textContent = formatIDR(total);
+      document.getElementById('summary-category').textContent = pkg.categoryLabel;
+      document.getElementById('summary-package-name').textContent = pkg.name;
+      document.getElementById('summary-package-meta').textContent = `${pkg.duration} • ${pkg.summary}`;
+      document.getElementById('summary-package-price').textContent = formatIDR(pkg.price);
+
+      const addonsEl = document.getElementById('summary-addons-list');
+      if (selectedAddons.length === 0) {
+        addonsEl.innerHTML = '<p class="text-xs text-zinc-500 italic">Belum ada add-on dipilih.</p>';
+      } else {
+        addonsEl.innerHTML = selectedAddons.map((a) => `
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-zinc-300">${a.name}</span>
+            <span class="font-medium text-gold-300">+${formatIDR(a.price)}</span>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('summary-subtotal').textContent = formatIDR(subtotal);
+
+      const discountRow = document.getElementById('summary-discount-row');
+      if (discountEligible) {
+        discountRow.classList.remove('hidden');
+        discountRow.classList.add('flex');
+        document.getElementById('summary-discount').textContent = '-' + formatIDR(discount);
+      } else {
+        discountRow.classList.add('hidden');
+        discountRow.classList.remove('flex');
+      }
+
+      document.getElementById('summary-total').textContent = formatIDR(total);
+      document.getElementById('wa-preview').textContent = buildWhatsAppMessage();
+
+      const promoBtnLabel = document.getElementById('toggle-promo-label');
+      const promoNote = document.getElementById('promo-status-note');
+      if (state.promoActive) {
+        promoBtnLabel.textContent = 'Promo UMKM Aktif ✓ (Klik untuk Nonaktifkan)';
+        promoNote.textContent = pkg.categoryKey === 'retainer'
+          ? 'Paket Bulanan sudah termasuk diskon retainer hingga 22% (kode UMKM15 berlaku untuk paket satuan).'
+          : `Diskon 15% (-${formatIDR(discount)}) otomatis diterapkan di estimasi Anda.`;
+      } else {
+        promoBtnLabel.textContent = 'Aktifkan Promo UMKM (-15%)';
+        promoNote.textContent = 'Belum aktif — klik untuk melihat harga setelah diskon.';
+      }
+    }
+
+    // =========================================================================
+    // UPGRADED VIDEO MODAL LOGIC (Real HTML5 <video> + Storyboard Fallback)
+    // =========================================================================
+    function openVideoModal(portfolioId) {
+      const item = PORTFOLIO.find((p) => p.id === portfolioId);
+      if (!item) return;
+      state.activeModalItem = item;
+      state.modalPlaying = false;
+      state.modalProgress = 0;
+      clearInterval(state.modalTimer);
+
+      // Pause inline featured video if playing
+      const fv = document.getElementById('featured-video-player');
+      if (fv && !fv.paused) fv.pause();
+
+      document.getElementById('modal-category').textContent = item.videoSrc
+        ? `${item.categoryLabel} • Playable HD Video`
+        : `${item.categoryLabel} • Storyboard Preview`;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-desc').textContent = item.desc;
+      document.getElementById('modal-specs').textContent = `Durasi: ${item.duration} • Format: ${item.format}`;
+
+      const realWrap = document.getElementById('modal-real-video-wrap');
+      const storyWrap = document.getElementById('modal-storyboard-wrap');
+      const modalVideo = document.getElementById('modal-video-player');
+
+      if (item.videoSrc) {
+        realWrap.classList.remove('hidden');
+        storyWrap.classList.add('hidden');
+        modalVideo.poster = item.image;
+        modalVideo.src = resolvePlayableVideoUrl(item.videoSrc);
+        modalVideo.load();
+        modalVideo.currentTime = 0;
+        modalVideo.play().catch(() => {});
+      } else {
+        modalVideo.pause();
+        modalVideo.removeAttribute('src');
+        realWrap.classList.add('hidden');
+        storyWrap.classList.remove('hidden');
+        document.getElementById('modal-image').src = item.image;
+        document.getElementById('modal-scene-caption').textContent = item.scenes[0];
+        document.getElementById('modal-progress-bar').style.width = '0%';
+        document.getElementById('modal-time-display').textContent = `00:00 / 00:${String(item.durationSec).padStart(2, '0')}`;
+        toggleModalPlayback(true);
+      }
+
+      const modal = document.getElementById('video-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function toggleModalPlayback(forcePlay) {
+      const item = state.activeModalItem;
+      if (!item || item.videoSrc) return;
+      const shouldPlay = typeof forcePlay === 'boolean' ? forcePlay : !state.modalPlaying;
+      state.modalPlaying = shouldPlay;
+
+      const playBtn = document.getElementById('modal-play-toggle');
+      const img = document.getElementById('modal-image');
+      clearInterval(state.modalTimer);
+
+      if (shouldPlay) {
+        playBtn.innerHTML = '<i data-lucide="pause" class="h-6 w-6 fill-current"></i>';
+        img.classList.add('scale-105');
+        state.modalTimer = setInterval(() => {
+          state.modalProgress += 2;
+          if (state.modalProgress >= 100) state.modalProgress = 0;
+          const currentSec = Math.floor((state.modalProgress / 100) * item.durationSec);
+          const sceneIdx = Math.min(
+            item.scenes.length - 1,
+            Math.floor((state.modalProgress / 100) * item.scenes.length)
+          );
+          document.getElementById('modal-progress-bar').style.width = `${state.modalProgress}%`;
+          document.getElementById('modal-scene-caption').textContent = item.scenes[sceneIdx];
+          const mm = String(Math.floor(currentSec / 60)).padStart(2, '0');
+          const ss = String(currentSec % 60).padStart(2, '0');
+          const tmm = String(Math.floor(item.durationSec / 60)).padStart(2, '0');
+          const tss = String(item.durationSec % 60).padStart(2, '0');
+          document.getElementById('modal-time-display').textContent = `${mm}:${ss} / ${tmm}:${tss}`;
+        }, 250);
+      } else {
+        playBtn.innerHTML = '<i data-lucide="play" class="h-7 w-7 fill-current ml-0.5"></i>';
+        img.classList.remove('scale-105');
+      }
+      lucide.createIcons();
+    }
+
+    function closeVideoModal() {
+      clearInterval(state.modalTimer);
+      state.modalPlaying = false;
+      const modalVideo = document.getElementById('modal-video-player');
+      if (modalVideo) {
+        modalVideo.pause();
+      }
+      const modal = document.getElementById('video-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 24/7 AI CHAT ASSISTANT LOGIC
+    // =========================================================================
+    function replyToAiChat(question) {
+      const box = document.getElementById('ai-chat-messages');
+      const userBubble = document.createElement('div');
+      userBubble.className = 'ml-auto max-w-[85%] rounded-2xl rounded-tr-none bg-gold-500 px-3.5 py-2.5 font-medium text-obsidian';
+      userBubble.textContent = question;
+      box.appendChild(userBubble);
+
+      const q = question.toLowerCase();
+      let ans = 'Digital Geekz helps SMEs and enterprises with AI Business Consultation, Digital Transformation, AI Automation, AI Training, AI Agents, and our new DG Creative Studio video production. Reach Wenny directly on WhatsApp (+62-812-9419-039) for a free 30-min consultation!';
+      if (q.includes('price') || q.includes('pricing') || q.includes('harga') || q.includes('creative') || q.includes('video')) {
+        ans = 'DG Creative Studio starts at Rp250.000 (UGC Starter), Rp650.000 (Video Ads Spark), Rp1.750.000 (Brand Vignette), and Rp1.800.000/month (Starter Retainer) — with an extra 15% UMKM promo on single packages. Click "Creative Studio" in the menu to calculate your exact brief and watch our MOLLÉ sample video!';
+      } else if (q.includes('consult') || q.includes('book') || q.includes('whatsapp')) {
+        ans = 'You can book a Free 30-minute no-obligation consultation via WhatsApp at +62-812-9419-039 using the "Book Now" button in the Contact section.';
+      } else if (q.includes('sme') || q.includes('umkm') || q.includes('service')) {
+        ans = 'Our 6 core services for SMEs/UMKMs are: AI Business Consultation, Digital Transformation, AI Automation, Non-Techie AI Training, 24/7 AI Agents, and DG Creative Studio (AI UGC & Video Ads).';
+      }
+
+      const botBubble = document.createElement('div');
+      botBubble.className = 'max-w-[90%] rounded-2xl rounded-tl-none bg-surface p-3.5 text-zinc-200 border border-white/10';
+      botBubble.textContent = ans;
+      box.appendChild(botBubble);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function copyTextFallback(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('Ringkasan brief berhasil disalin');
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Ringkasan brief berhasil disalin');
+      } catch (err) {
+        showToast('Gagal menyalin teks');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderPricingCards();
+      renderAddons();
+      renderFeaturedPlaylist();
+      initFeaturedVideoPlayer();
+      renderPortfolio();
+      renderFaqs();
+      renderFounderPage();
+      initFounderVideoPlayers();
+      updateSummaryAndPreview();
+      lucide.createIcons();
+
+      // Route buttons across header, hero, services, footer
+      document.querySelectorAll('[data-route]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mobileMenu = document.getElementById('mobile-menu');
+          if (mobileMenu) mobileMenu.classList.add('hidden');
+          navigateTo(btn.dataset.route, btn.dataset.scroll || null);
+        });
+      });
+
+      // Handle browser back/forward hash navigation
+      function syncFromHash() {
+        const h = window.location.hash || '';
+        if (h.includes('creative-studio')) navigateTo('creative-studio', null, false);
+        else if (h.includes('about-founder')) navigateTo('about-founder', null, false);
+        else navigateTo('home', null, false);
+      }
+      window.addEventListener('hashchange', syncFromHash);
+      if (window.location.hash) syncFromHash();
+
+      // Mobile menu toggle
+      const mobileToggle = document.getElementById('mobile-menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileToggle.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+      // Featured video quick actions
+      document.getElementById('featured-order-btn').addEventListener('click', () => {
+        const item = PORTFOLIO.find((p) => p.id === state.activeFeaturedVideoId) || PORTFOLIO[0];
+        selectPackage(item.packageId, true);
+        document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+      });
+      document.getElementById('featured-fullscreen-modal-btn').addEventListener('click', () => {
+        openVideoModal(state.activeFeaturedVideoId);
+      });
+
+      // Creative Studio Category Tabs
+      document.querySelectorAll('.category-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          state.activeCategory = tab.dataset.category;
+          updateCategoryTabsUI();
+          renderPricingCards();
+        });
+      });
+
+      // Jump from Services to Rate Card
+      document.querySelectorAll('[data-jump-category]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeCategory = btn.dataset.jumpCategory;
+          updateCategoryTabsUI();
+          renderPricingCards();
+          document.getElementById('rate-card').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // Hero finder button inside Creative Studio
+      const openFinderBtn = document.getElementById('open-finder-btn');
+      if (openFinderBtn) {
+        openFinderBtn.addEventListener('click', () => {
+          document.getElementById('finder-panel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      }
+
+      // Goal pills recommender
+      document.querySelectorAll('.goal-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const pkgId = pill.dataset.goal;
+          const pkg = findPackageById(pkgId);
+          selectPackage(pkgId, true);
+          document.getElementById('finder-hint').textContent = `Rekomendasi: ${pkg.name} (${pkg.categoryLabel})`;
+          document.querySelectorAll('.goal-pill').forEach((p) => {
+            p.classList.remove('border-gold-400', 'bg-gold-500/20', 'text-gold-300');
+          });
+          pill.classList.add('border-gold-400', 'bg-gold-500/20', 'text-gold-300');
+        });
+      });
+
+      // Retainer direct buttons
+      document.querySelectorAll('#retainer [data-select-pkg]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectPackage(btn.dataset.selectPkg, true);
+          document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // Portfolio filter buttons
+      document.querySelectorAll('.portfolio-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.portfolioFilter = btn.dataset.portfolioFilter;
+          document.querySelectorAll('.portfolio-filter-btn').forEach((b) => {
+            b.className = 'portfolio-filter-btn rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium text-zinc-300 hover:border-gold-400/40 transition';
+          });
+          btn.className = 'portfolio-filter-btn rounded-full bg-gold-500 px-4 py-1.5 text-xs font-semibold text-obsidian transition';
+          renderPortfolio();
+        });
+      });
+
+      // Promo UMKM toggle
+      document.getElementById('toggle-promo-btn').addEventListener('click', () => {
+        state.promoActive = !state.promoActive;
+        updateSummaryAndPreview();
+        showToast(state.promoActive ? 'Promo UMKM (-15%) diaktifkan!' : 'Promo UMKM dinonaktifkan');
+      });
+
+      // Reset selection
+      document.getElementById('reset-selection-btn').addEventListener('click', () => {
+        state.selectedPackageId = 'ugc-growth';
+        state.activeCategory = 'ugc';
+        state.selectedAddonIds.clear();
+        state.promoActive = false;
+        updateCategoryTabsUI();
+        renderPricingCards();
+        renderAddons();
+        updateSummaryAndPreview();
+        showToast('Pilihan direset ke default (UGC Growth)');
+      });
+
+      // Form live preview sync
+      ['client-name', 'brand-name', 'business-niche', 'target-platform', 'brief-notes'].forEach((id) => {
+        const el = document.getElementById(id);
+        el.addEventListener('input', updateSummaryAndPreview);
+        el.addEventListener('change', updateSummaryAndPreview);
+      });
+
+      // Copy brief button
+      document.getElementById('copy-brief-btn').addEventListener('click', () => {
+        copyTextFallback(buildWhatsAppMessage());
+      });
+
+      // WhatsApp form submit
+      document.getElementById('order-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const msg = buildWhatsAppMessage();
+        const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+        showToast('Membuka WhatsApp dengan brief Anda...');
+      });
+
+      // Video modal controls
+      document.getElementById('close-modal-btn').addEventListener('click', closeVideoModal);
+      document.getElementById('video-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'video-modal') closeVideoModal();
+      });
+      document.getElementById('modal-play-toggle').addEventListener('click', () => toggleModalPlayback());
+      document.getElementById('modal-order-style-btn').addEventListener('click', () => {
+        if (state.activeModalItem) {
+          selectPackage(state.activeModalItem.packageId, true);
+        }
+        closeVideoModal();
+        document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // AI Chat Modal controls
+      const aiModal = document.getElementById('ai-chat-modal');
+      document.getElementById('open-ai-chat-btn').addEventListener('click', () => {
+        aiModal.classList.remove('hidden');
+        aiModal.classList.add('flex');
+      });
+      document.getElementById('close-ai-chat-btn').addEventListener('click', () => {
+        aiModal.classList.add('hidden');
+        aiModal.classList.remove('flex');
+      });
+      aiModal.addEventListener('click', (e) => {
+        if (e.target.id === 'ai-chat-modal') {
+          aiModal.classList.add('hidden');
+          aiModal.classList.remove('flex');
+        }
+      });
+      document.querySelectorAll('.ai-quick-btn').forEach((btn) => {
+        btn.addEventListener('click', () => replyToAiChat(btn.dataset.aiQ));
+      });
+      document.getElementById('ai-chat-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('ai-chat-input');
+        const val = inp.value.trim();
+        if (!val) return;
+        replyToAiChat(val);
+        inp.value = '';
+      });
+    });
+  </script>
+</body>
+</html>
